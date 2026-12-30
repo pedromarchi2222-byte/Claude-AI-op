@@ -141,7 +141,7 @@ def montar(cfg, pasta, saida):
             a = ler(os.path.join(pasta, f"cena{i}.wav"), n); viva = np.abs(a) > .02; a *= .125 / np.sqrt(np.mean(a[viva] ** 2)); a = faixa(a, 85, 14000); v.poe(np.tanh(a * 1.3) / 1.3, c["voz_entra"], 1)
     fala = np.convolve(np.abs(v.x[:, 0]), np.ones(4800) / 4800, "same"); fala = np.convolve(np.minimum(1, fala / .02), np.ones(9600) / 9600, "same")[:, None]
     x = v.x * 1.0 + .06 * (sala(v.x, .7, .5) - v.x)
-    if o["musica"]: x += musica(T, C) * .24 * (1 - .50 * fala)
-    if o["efeitos"]: x += efeitos(T, cfg) * .42 * (1 - .35 * fala)
+    if o["musica"]: x += musica(T, C) * .24 * (1 - .66 * fala)
+    if o["efeitos"]: x += efeitos(T, cfg) * .42 * (1 - .50 * fala)
     x = np.tanh(x * 1.35); x *= .89 / np.abs(x).max()
     with wave.open(saida, "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x * 32767).astype("<i2").tobytes())

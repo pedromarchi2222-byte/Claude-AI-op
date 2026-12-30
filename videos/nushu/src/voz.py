@@ -7,7 +7,7 @@ import numpy as np
 import soundfile as sf
 
 SR = 48000
-FALADO = {"nüshu": "niuxú"}  # como a narradora deve ler
+FALADO = {"nüshu": "niuchú", "China": "Xina", "casava": "cazava"}  # grafia que faz a narradora pronunciar certo
 TENTATIVAS = 3
 
 
@@ -41,11 +41,11 @@ def gerar(cenas, som, pasta):
         fala = c["voz"]
         for a, b in FALADO.items(): fala = fala.replace(a, b)
         melhor = None
-        for k in range(TENTATIVAS):
+        for k in range(int(os.environ.get("VOZ_TENTATIVAS", TENTATIVAS))):
             torch.manual_seed(100 * i + k); w = m.generate(text=f"({c.get('tom', som['tom'])}){fala}", reference_wav_path=ref, cfg_value=2.0, inference_timesteps=10)
             w = encurtar(aparar(np.asarray(w, np.float32))); n = len(w) // 3
             s, _ = ouvido.transcribe(np.interp(np.arange(n) * 3, np.arange(len(w)), w).astype(np.float32), language="pt"); ouviu = " ".join(x.text for x in s)
-            certo = difflib.SequenceMatcher(None, limpo(c["voz"]), limpo(ouviu)).ratio(); nota = certo * 10 - len(w) / SR * .25  # primeiro a exatidão, depois a rapidez
+            certo = difflib.SequenceMatcher(None, limpo(c["voz"]), limpo(ouviu)).ratio(); nota = certo * 10 - len(w) / SR * .25 - 2 * ("?" in ouviu)  # exatidão, depois rapidez; entonação de pergunta não serve
             print(f"@ cena {i} tentativa {k + 1}: {len(w) / SR:.2f} s, exatidão {certo:.2f} |{ouviu}", flush=True); sf.write(os.path.join(os.environ.get("VOZ_RASCUNHO", pasta), f"_c{i}t{k + 1}.wav"), w, SR) if os.environ.get("VOZ_RASCUNHO") else None
             if melhor is None or nota > melhor[0]: melhor = (nota, w)
         sf.write(os.path.join(pasta, f"cena{i}.wav"), melhor[1] * (.8 / np.abs(melhor[1]).max()), SR, subtype="PCM_16")

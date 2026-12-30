@@ -19,10 +19,10 @@ def conferir(cfg):
 
 def vozes(cfg):  # só refaz as falas que mudaram; gravações suas em audio/voz/ são mantidas
     reg = p("audio/voz/falas.json"); antes = json.load(open(reg)) if os.path.exists(reg) else {}
-    agora = {str(i): [c["voz"], cfg["som"]["voz"], round(c["fim"] - c["voz_entra"], 2)] for i, c in enumerate(cfg["cena"], 1)}
+    agora = {str(i): [c["voz"], c.get("tom", cfg["som"]["tom"])] for i, c in enumerate(cfg["cena"], 1)}
     muda = [(i, c) for i, c in enumerate(cfg["cena"], 1) if not os.path.exists(p(f"audio/voz/cena{i}.wav")) or (str(i) in antes and antes[str(i)] != agora[str(i)])]
     if muda:
-        import voz; voz.gerar(muda, cfg["som"]["voz"], p("audio/voz"))
+        import voz; voz.gerar(muda, cfg["som"], p("audio/voz"))
     json.dump(agora, open(reg, "w"), ensure_ascii=False, indent=1)
 
 
