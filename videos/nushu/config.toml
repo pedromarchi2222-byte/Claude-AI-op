@@ -1,0 +1,145 @@
+# CONFIGURAÇÃO DO VÍDEO
+# Troque textos, tempos (em segundos) e cores aqui. Depois rode:  python3 gerar.py
+# Linhas que começam com # são explicações e não mudam nada.
+# O comando precisa de Python 3.11+ com numpy, Node com Playwright e ffmpeg.
+# Só para gerar de novo a voz sintética: veja o começo de src/voz.py.
+
+[video]
+largura = 1080
+altura  = 1920
+fps     = 30
+
+[cores]
+fundo    = "#F3E9D8"   # papel antigo
+tinta    = "#1C1A19"
+destaque = "#B3261E"   # vermelho de casamento
+
+[sinais]               # códigos Unicode dos dois únicos sinais usados
+mulher  = "U+1B181"
+escrita = "U+1B22C"
+
+[contador]
+de      = 40
+comeca  = 3.4          # segundo em que aparece e começa a cair
+zera    = 36.35        # segundo em que chega a zero
+
+[som]
+narracao = true        # false = vídeo sem voz (música e efeitos continuam)
+musica   = true
+efeitos  = true
+voz      = "pf_dora"   # voz sintética em português do Brasil (Kokoro)
+# Para usar a sua voz: grave cada fala e troque audio/voz/cena1.wav ... cena9.wav
+
+[capa]
+texto = ["Os maridos", "não liam isto"]
+
+# ---------------------------------------------------------------- CENAS
+# inicio / fim  = tempos da cena (a animação se ajusta à duração)
+# voz_entra     = segundo em que a fala começa
+# [[cena.texto]]: linhas = uma linha por item; entra / sai = segundos na tela;
+#                 vermelho = palavras em vermelho, escritas como no texto
+
+[[cena]]               # 1 | Gancho
+inicio = 0.0
+fim    = 3.0
+voz       = "Seu marido não consegue ler isto."
+voz_entra = 0.4
+[[cena.texto]]
+linhas   = ["SEU MARIDO NÃO", "CONSEGUE LER ISTO"]
+vermelho = ["NÃO"]
+entra = 0.0
+sai   = 3.0
+
+[[cena]]               # 2 | Promessa
+inicio = 3.0
+fim    = 6.0
+voz       = "Em quarenta segundos, você vai."
+voz_entra = 3.3
+[[cena.texto]]
+linhas   = ["EM 40 SEGUNDOS,", "VOCÊ VAI"]
+vermelho = ["VOCÊ", "VAI"]
+entra = 3.2
+sai   = 6.0
+
+[[cena]]               # 3 | Lugar
+inicio = 6.0
+fim    = 11.0
+voz       = "Sul da China. Ali, aprender a ler era privilégio dos homens."
+voz_entra = 6.35
+[[cena.texto]]
+linhas   = ["ESTUDAR ERA", "COISA DE HOMEM"]
+vermelho = ["HOMEM"]
+entra = 6.4
+sai   = 11.0
+
+[[cena]]               # 4 | Virada
+inicio = 11.0
+fim    = 16.0
+voz       = "Então as camponesas escreviam de outro jeito. Quase nenhum homem entendia."
+voz_entra = 11.1
+[[cena.texto]]
+linhas   = ["ENTÃO ELAS USAVAM", "OUTRA ESCRITA"]
+vermelho = ["OUTRA", "ESCRITA"]
+entra = 11.3
+sai   = 16.0
+
+[[cena]]               # 5 | História
+inicio = 16.0
+fim    = 23.0
+voz       = "A moça casava e deixava a casa dela. No terceiro dia, recebia um livrinho das amigas."
+voz_entra = 16.3
+[[cena.texto]]
+linhas   = ["3 DIAS DEPOIS", "DO CASAMENTO..."]
+vermelho = ["3", "DIAS"]
+entra = 18.5
+sai   = 23.0
+
+[[cena]]               # 6 | Emoção
+inicio = 23.0
+fim    = 28.0
+voz       = "Dentro, votos de felicidade. E a tristeza de quem ficou."
+voz_entra = 23.4
+[[cena.texto]]
+linhas   = ["VOTOS DE FELICIDADE.", "E SAUDADE."]
+vermelho = ["SAUDADE."]
+entra = 23.4
+sai   = 28.0
+segunda_linha = 25.5   # segundo em que a segunda linha aparece
+
+[[cena]]               # 7 | Choque
+inicio = 28.0
+fim    = 33.0
+voz       = "Quando a dona morria, muitos livros iam junto. Queimados ou enterrados."
+voz_entra = 28.4
+[[cena.texto]]
+linhas   = ["MUITOS FORAM", "QUEIMADOS"]
+vermelho = ["QUEIMADOS"]
+entra = 28.3
+sai   = 33.0
+
+[[cena]]               # 8 | Resposta
+inicio = 33.0
+fim    = 38.0
+voz       = "Sobraram poucos. E estes dois sinais dizem: escrita das mulheres."
+voz_entra = 33.2
+[[cena.texto]]
+sinal  = "mulher"      # tradução embaixo do sinal; ele acende junto com o texto
+linhas = ["MULHER"]
+entra = 35.2
+sai   = 38.0
+[[cena.texto]]
+sinal  = "escrita"
+linhas = ["ESCRITA"]
+entra = 36.35
+sai   = 38.0
+
+[[cena]]               # 9 | Final em loop
+inicio = 38.0
+fim    = 42.0
+voz       = "Pronto. Você já lê nüshu. Ele, não."
+voz_entra = 38.25
+[[cena.texto]]
+linhas   = ["MANDA PRA AMIGA", "QUE ENTENDERIA"]
+vermelho = ["AMIGA"]
+entra = 38.4
+sai   = 41.5
