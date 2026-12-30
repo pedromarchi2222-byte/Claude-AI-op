@@ -1,0 +1,146 @@
+# VÍDEO "PROCURA O AZUL"
+# Troque textos, tempos (em segundos) e cores aqui. Depois rode:  python3 gerar.py
+# As partes marcadas com  >>> DEPOIS DA VIRADA  são as que você vai trocar (cenas 1 e 8, e a capa).
+
+[video]
+fps = 30
+
+[cores]
+ceu      = "#070B1A"
+vermelho = "#FF3B30"
+amarelo  = "#FFD23F"
+verde    = "#2EDB72"
+azul     = "#2F7BFF"
+texto    = "#FFFFFF"
+
+[som]
+narracao = true        # false = vídeo sem voz (música e efeitos continuam)
+musica   = true
+efeitos  = true
+tom      = "calm, warm, relaxed, natural conversation"   # jeito de falar do narrador, em inglês
+# Para usar a sua voz: grave a fala e troque o arquivo em audio/voz/ (cena1.wav ... cena8.wav)
+# Para deixar uma cena sem fala:  voz = ""
+
+[capa]                 # >>> DEPOIS DA VIRADA
+texto = ["NA VIRADA,", "PROCURA O AZUL"]
+risco = ["AZUL"]
+
+# ---------------------------------------------------------------- CENAS
+# inicio / fim  = tempos da cena
+# voz / voz_entra = a fala e o segundo em que ela começa
+# [[cena.texto]]: linhas = uma linha por item (até 7 palavras); entra / sai = segundos na tela;
+#                 risco = palavras com traço azul embaixo
+
+# ---------- CENA 1: gancho ---------- >>> DEPOIS DA VIRADA
+[[cena]]
+inicio    = 0.0
+fim       = 3.0
+voz       = "Na virada, procura o fogo azul."
+voz_entra = 0.45
+[[cena.texto]]
+linhas = ["NA VIRADA,", "PROCURA O AZUL"]
+risco  = ["AZUL"]
+entra  = 0.0
+sai    = 3.0
+
+# ---------- CENA 2: mistério ----------
+[[cena]]
+inicio    = 3.0
+fim       = 6.0
+voz       = "É a cor mais difícil de fazer."
+voz_entra = 3.35
+[[cena.texto]]
+linhas = ["É O MAIS DIFÍCIL", "DE FAZER"]
+entra  = 3.3
+sai    = 5.9
+
+# ---------- CENA 3: revelação ----------
+[[cena]]
+inicio    = 6.0
+fim       = 11.0
+voz       = "A cor não é tinta. É metal, brilhando no calor."
+voz_entra = 6.9
+metal     = 8.5        # segundo em que o grão começa a brilhar
+[[cena.texto]]
+linhas        = ["NÃO É TINTA.", "É METAL."]
+entra         = 7.1
+segunda_linha = 8.5    # segundo em que a segunda linha aparece
+sai           = 10.8
+
+# ---------- CENA 4: explicação ----------
+[[cena]]
+inicio    = 11.0
+fim       = 19.0
+voz       = "Vermelho é estrôncio. Verde é bário. E o amarelo é sódio, o mesmo que tem no sal da cozinha."
+voz_entra = 11.35
+saleiro   = 16.35      # segundo em que o saleiro aparece
+estouro = [            # abre = segundo do estouro
+  { cor = "vermelho", abre = 11.55},
+  { cor = "verde",    abre = 13.2 },
+  { cor = "amarelo",  abre = 15.05},
+]
+[[cena.texto]]
+linhas = ["ESTRÔNCIO"]
+lugar  = "alto"
+entra  = 11.85
+sai    = 13.1
+[[cena.texto]]
+linhas = ["BÁRIO"]
+lugar  = "alto"
+entra  = 13.5
+sai    = 14.95
+[[cena.texto]]
+linhas = ["SÓDIO"]
+lugar  = "alto"
+entra  = 15.35
+sai    = 18.7
+
+# ---------- CENA 5: o problema do azul ----------
+[[cena]]
+inicio    = 19.0
+fim       = 26.0
+voz       = "O azul vem do cobre, e ele é exigente. Calor de menos, não aparece. Calor demais, desbota."
+voz_entra = 19.25
+frio      = 21.95      # segundo em que o termômetro cai e a faísca apaga
+quente    = 23.85      # segundo em que ele sobe demais e a faísca fica branca
+[[cena.texto]]
+linhas        = ["FRIO: APAGA.", "QUENTE: DESBOTA."]
+entra         = 22.0
+segunda_linha = 24.2
+sai           = 25.75
+
+# ---------- CENA 6: respiro ----------
+[[cena]]
+inicio    = 26.0
+fim       = 28.0
+voz       = "Acertar é arte."
+voz_entra = 26.55
+[[cena.texto]]
+linhas = ["ACERTAR É ARTE"]
+entra  = 26.4
+sai    = 28.0
+
+# ---------- CENA 7: brincadeira ----------
+[[cena]]
+inicio    = 28.0
+fim       = 33.0
+voz       = "Então vamos brincar: a primeira cor que você vir é o seu 2027."
+voz_entra = 28.35
+aviso     = { texto = "é só brincadeira", entra = 31.6 }
+bola = [               # para = segundo em que a bola para no lugar
+  { cor = "vermelho", nome = "VERMELHO", sentido = "amor",       para = 29.5 },
+  { cor = "amarelo",  nome = "AMARELO",  sentido = "dinheiro",   para = 30.05 },
+  { cor = "verde",    nome = "VERDE",    sentido = "esperança",  para = 30.6 },
+  { cor = "azul",     nome = "AZUL",     sentido = "sorte rara", para = 31.2 },
+]
+
+# ---------- CENA 8: final em loop ---------- >>> DEPOIS DA VIRADA
+[[cena]]
+inicio    = 33.0
+fim       = 36.0
+voz       = "Quer sorte rara? Já sabe."
+voz_entra = 33.35
+[[cena.texto]]
+linhas = ["MANDA PRA QUEM", "VAI VER JUNTO"]
+entra  = 33.3
+sai    = 35.75
