@@ -81,16 +81,19 @@ COMP = [[0, 5, 7, 8, 10, 8, 7, 5], [0, 5, 7, 8, 11, 10, 8, 7], [2, 7, 9, 10, 12,
 
 
 def musica(T, C):
-    f = Faixa(T); nb = max(1, round(T / 3)); b = T / nb; o = b / 8
+    f = Faixa(T); nb = max(1, round(T / 2.4)); b = T / nb; o = b / 8
     for i in range(nb):
         p = COMP[min(13, int(i * 14 / nb))]
         for j, k in enumerate(p):
             if k is None: continue
             f.poe(corda(ESC[k] * (.5 if j == 0 else 1), 2.8 if j == 0 else 1.9, .62 if j % 2 == 0 else .5), i * b + j * o + rng.random() * .008, (.55 if j == 0 else .30) * (1 + .15 * rng.random()), (j % 4 - 1.5) * .22)
             if j == 0: f.poe(corda(ESC[k], 2.4, .6), i * b + .018, .28, .1)
-        if i not in (8, 9, 11) and i * 14 / nb >= 1:
-            f.poe(tambor(58), i * b, .55); f.poe(tambor(74, .5), i * b + 5 * o, .26)
-    for a, d, k in [(11.6, 1.3, 8), (12.95, .9, 10), (13.9, 1.7, 9), (16.0, 1.4, 11), (17.4, .7, 10), (18.1, 1.5, 8), (36.4, 1.1, 10), (37.5, 1.0, 11), (38.5, 1.6, 10), (40.1, .7, 8), (40.8, 1.0, 7)]: f.poe(flauta(ESC[k], d), a * T / 42, .055, -.25)
+        t0 = i * b; calmo = C[5]['inicio'] - .2 < t0 < C[7]['inicio'] - .3
+        if not calmo and t0 > .1:  # batida de Reels: tambor nos tempos fortes, madeira e chocalho no contratempo
+            for j, g in ((0, .60), (3, .26), (4, .46), (6, .30)): f.poe(tambor(58 if j % 4 == 0 else 78, .6), t0 + j * o, g)
+            for j in range(8): f.poe(ruido(.06, 5000, 12000) * env(int(.06 * SR), .002, .014), t0 + j * o, .16 if j % 2 else .08, .3)
+            for j in (2, 5, 7): f.poe(madeira(820), t0 + j * o, .10, -.35)
+    for a, d, k in [(11.6, 1.3, 8), (12.95, .9, 10), (13.9, 1.7, 9), (16.0, 1.4, 11), (17.4, .7, 10), (18.1, 1.5, 8), (36.4, 1.1, 10), (37.5, 1.0, 11), (38.5, 1.6, 10), (40.1, .7, 8), (40.8, 1.0, 7)]: f.poe(flauta(ESC[k], d * T / 42), a * T / 42, .055, -.25)
     x = sala(f.x, 2.0, .34); s = [c["inicio"] for c in C]; e6 = s[5]
     pts = [(0, .85), (s[3], .9), (s[4], 1), (e6, .9), (e6 + 2.3, .10), (s[6] - .05, .05), (s[6] + .5, .45), (s[7] - .2, .85), (s[7] + 1.7, .7), (s[7] + 2.2, 1), (T, .85)]
     return x * np.interp(np.arange(f.n) / SR, *zip(*pts))[:, None]
