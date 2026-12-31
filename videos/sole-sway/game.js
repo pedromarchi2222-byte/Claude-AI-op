@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { text } from './font.js';
 import { THEMES2, ROUND2, SKY2, makeProps2 } from './stages2.js';
+import { THEMES3, ROUND3, SKY3, makeProps3, tile3, ground3 } from './stages3.js';
 
 THREE.ColorManagement.enabled = false;
 export const W = 216, H = 384;             // low-res frame, upscaled x5 to 1080x1920
@@ -24,9 +25,9 @@ export const THEMES = {
   disco:  { sky: 4, fog: '#ff2f9a', L: '#ff2f6e', R: '#19e3ff', rail: ['#ffee1a', '#19e3ff'], floor: ['#2c0a78', '#5a14c0'], ground: ['#ff2fb0', '#7a1aff'], sway: 1.25 },
   candy:  { sky: 5, fog: '#ff5ac8', L: '#ff6a2a', R: '#22ff9a', rail: ['#ffffff', '#ff2f9e'], floor: ['#5a12a8', '#8a1ad0'], ground: ['#12c8ff', '#ff4fc0'], sway: 1.45 },
   city:   { sky: 6, fog: '#4a22e0', L: '#ff4fe0', R: '#38ffc4', rail: ['#38ffc4', '#ff4fe0'], floor: ['#140a5a', '#281490'], ground: ['#1c0f78', '#3018a8'], sway: .6 },
-  ...THEMES2,
+  ...THEMES2, ...THEMES3,
 };
-const ROUND = new Set(['pump', 'city', ...ROUND2]);
+const ROUND = new Set(['pump', 'city', ...ROUND2, ...ROUND3]);
 
 // ---------------------------------------------------------------- chart
 export function buildNotes(song) {
@@ -124,6 +125,7 @@ function tileTex(theme, lane) {
     if (theme === 'disco') { for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { const r = rnd(i * 9 + j * 31 + lane); x.fillStyle = r > .75 ? '#ffffff' : r > .45 ? l : r > .2 ? c : d; x.fillRect(i * 8, j * 8, 7, 7); } }
     if (theme === 'candy') { for (let i = -64; i < 64; i += 16) { x.fillStyle = (i / 16) % 2 ? '#ffffff' : l; for (let y = 0; y < 64; y++) x.fillRect(i + y, y, 8, 1); } }
     if (theme === 'city') { x.fillStyle = d; for (let a = 0; a < 16; a += 2) { x.beginPath(); x.moveTo(32, 32); x.arc(32, 32, 32, a * TAU / 16, (a + 1) * TAU / 16); x.fill(); } }
+    tile3(x, theme, { c, d, l, lane, rnd, TAU });
     if (theme === 'kitty') { x.fillStyle = l; for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) { x.beginPath(); x.arc(i * 16 + (j % 2) * 8, j * 16, 4.5, 0, TAU); x.fill(); } }
     if (theme === 'silver') { for (let y = 0; y < 64; y++) { x.fillStyle = mix(c, '#ffffff', .5 + .5 * Math.sin(y / 64 * TAU * 2.2)); x.fillRect(0, y, 64, 1); } }
     if (theme === 'mic') { for (let q = 30; q > 3; q -= 3) { x.fillStyle = q % 2 ? c : d; x.beginPath(); x.arc(32, 32, q, 0, TAU); x.fill(); } }
@@ -140,7 +142,7 @@ function floorTex(theme, odd) {
   const T = THEMES[theme], [a, b] = T.floor;
   return tex(x => {
     x.fillStyle = odd ? a : b; x.fillRect(0, 0, 64, 64); x.fillStyle = odd ? b : a;
-    if (['club', 'disco', 'candy', 'kitty', 'mega', 'silver'].includes(theme)) { for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) if ((i + j) % 2) x.fillRect(i * 16, j * 16, 16, 16); }
+    if (['club', 'disco', 'candy', 'kitty', 'mega', 'silver', 'velvet', 'split', 'sound'].includes(theme)) { for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) if ((i + j) % 2) x.fillRect(i * 16, j * 16, 16, 16); }
     else if (theme === 'tunnel' || theme === 'pump') { for (const o of [0, 32]) for (let k = 0; k < 16; k++) { x.fillRect(o + k, 32 - k * 2, 1, 14); x.fillRect(o + 31 - k, 32 - k * 2, 1, 14); } }
     else { for (let y = 0; y < 64; y += 16) x.fillRect(0, y, 64, 8); }
     x.fillStyle = mix(b, '#ffffff', .55); x.fillRect(0, 61, 64, 3);          // beat line
@@ -151,6 +153,7 @@ function groundTex(theme) {
   const T = THEMES[theme], [a, b] = T.ground;
   return tex(x => {
     x.fillStyle = a; x.fillRect(0, 0, 64, 64); x.fillStyle = b;
+    if (ground3(x, theme, { a, b, rnd })) return;
     if (theme === 'beach') { for (let y = 0; y < 64; y++) for (let i = 0; i < 64; i++) if ((y + Math.round(3 * Math.sin(i / 64 * TAU * 2))) % 16 < 3) { x.fillStyle = '#d8ffff'; x.fillRect(i, y, 1, 1); } else if ((y + Math.round(3 * Math.sin(i / 64 * TAU * 2 + 1))) % 16 < 8) { x.fillStyle = b; x.fillRect(i, y, 1, 1); } }
     else if (theme === 'disco') { const p = ['#ff2fb0', '#7a1aff', '#19c8ff', '#ffdf1a', '#ff5a2a', '#2aff9a']; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { x.fillStyle = p[Math.floor(rnd(i * 7 + j * 13) * 6)]; x.fillRect(i * 16, j * 16, 15, 15); } }
     else if (theme === 'candy') { for (let y = 0; y < 64; y++) for (let i = 0; i < 64; i++) if ((i + y) % 32 < 16) x.fillRect(i, y, 1, 1); }
@@ -250,7 +253,7 @@ const PROPS = {
     return { obj: group(m, cap), anim: t => { const k = h * (.82 + .24 * Math.abs(Math.sin(t * Math.PI / 2 + i * 1.7)) + .1 * pulse(t)); m.scale.y = k; cap.position.y = k - 1.1; } };
   },
 };
-let K2 = null; const props = k => PROPS[k] || (K2 ||= makeProps2({ THREE, Kit, mesh, group, once, mat, tex, white, pulse, stomp, rnd, sneakerGeo, heartGeo, starGeo, disco: PROPS.disco, TAU }))[k];
+let K2 = null; const props = k => PROPS[k] || (K2 ||= (T => ({ ...makeProps2(T), ...makeProps3(T) }))({ THREE, Kit, mesh, group, once, mat, tex, white, pulse, stomp, rnd, sneakerGeo, heartGeo, starGeo, disco: PROPS.disco, TAU }))[k];
 const pulse = b => Math.pow(1 - (((b % 2) + 2) % 2) / 2, 3);                     // half-time pulse (1.3 Hz)
 const stomp = (b, p) => { const k = (((b / p) % 1) + 1) % 1; return 4 * k * (1 - k); }; // hop arc
 
@@ -261,8 +264,8 @@ vec3 hue(float h){ return clamp(abs(mod(h*6.+vec3(0.,4.,2.),6.)-3.)-1.,0.,1.); }
 vec3 vivid(float h){ vec3 c=hue(h); return mix(vec3(dot(c,vec3(.33))),c,1.)*.92+.08*c.gbr; }
 vec3 band(float v,vec3 a,vec3 b,vec3 c,vec3 d){ v=fract(v)*4.; return v<1.?a:v<2.?b:v<3.?c:d; }
 float h21(vec2 p){ return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5); }
-${SKY2}vec3 sky(float m,vec2 uv){
-  vec2 p=(uv-vec2(.5+uSx*.10,.63))*vec2(uR.x/uR.y,1.); float r=length(p),a=atan(p.y,p.x)/TAU; vec3 c; if(m>6.5) return sky2(m,uv,p,r,a);
+${SKY2}${SKY3}vec3 sky(float m,vec2 uv){
+  vec2 p=(uv-vec2(.5+uSx*.10,.63))*vec2(uR.x/uR.y,1.); float r=length(p),a=atan(p.y,p.x)/TAU; vec3 c; if(m>13.5) return sky3(m,uv,p,r,a); if(m>6.5) return sky2(m,uv,p,r,a);
   if(m<.5){ c=band(log(r+.03)*1.1-uB*.125+a*2.,vec3(.20,.0,.52),vec3(1.,.10,.66),vec3(.48,.06,1.),vec3(.0,.86,1.)); c=mix(c,vec3(.48,.06,.77),smoothstep(.12,.0,r)); }
   else if(m<1.5){ float y=uv.y; c=mix(vec3(1.,.42,.30),mix(vec3(1.,.16,.55),vec3(.40,.05,.85),smoothstep(.78,1.02,y)),smoothstep(.6,.80,y)); c=floor(c*7.+.5)/7.;
     float s=fract(a*7.+uB*.02); if(s<.5) c=mix(c,vec3(1.,.62,.15),.38*smoothstep(.75,.2,r));
@@ -347,11 +350,11 @@ export class Game {
   }
 
   buildActors() {
-    const s = this.scene; this.feet = {}; this.recept = {}; this.flashes = {};
+    const s = this.scene, shoe = l => (this.song.shoes || [['#ff2f9e', '#ffee1a'], ['#12c8ff', '#a8ff1a']])[l < 0 ? 0 : 1]; this.feet = {}; this.recept = {}; this.flashes = {};
     const ringT = tex(x => { x.clearRect(0, 0, 64, 64); x.fillStyle = '#fff'; x.fillRect(0, 0, 64, 6); x.fillRect(0, 58, 64, 6); x.fillRect(0, 0, 6, 64); x.fillRect(58, 0, 6, 64); });
     const ringG = flat(2.12, 2.12, 1), fade = tex(x => { for (let y = 0; y < 16; y++) { const v = Math.round(255 * Math.pow(y / 15, 1.7)); x.fillStyle = `rgb(${v},${v},${v})`; x.fillRect(0, y * 4, 64, 4); } }, { crisp: true });
     for (const l of [-1, 1]) {
-      const f = mesh(sneakerGeo(l < 0 ? '#ff2f9e' : '#12c8ff', l < 0 ? '#ffee1a' : '#a8ff1a', l)); f.scale.setScalar(.92); s.add(f); this.feet[l] = f;
+      const f = mesh(sneakerGeo(...shoe(l), l)); f.scale.setScalar(.92); s.add(f); this.feet[l] = f;
       const m = mat({ map: ringT, lit: 0 }); const q = mesh(ringG, m); q.position.set(l * LX, .03, 0); s.add(q); this.recept[l] = { q, m };
       const fm = mat({ map: fade, add: true, lit: 0, alpha: .5 }), fl = mesh(flat(2.1, 9, 3), fm); fl.position.set(l * LX, .04, -4.2); const pm = mat({ map: fade, add: true, lit: 0, alpha: .5, side: THREE.DoubleSide }), pl = mesh(white(new THREE.CylinderGeometry(1.0, .95, 3.0, HD ? 32 : 12, 1, true)), pm); pl.position.set(l * LX, 1.5, 0); s.add(fl, pl); this.flashes[l] = { fl, fm, pl, pm };
     }
@@ -366,11 +369,16 @@ export class Game {
       for (const x of [-1, 1]) { k.add(new THREE.ConeGeometry(.62, 1.15, 4), '#ffd21a', Kit.m(x * 1.32, 1.55, .05, 0, Math.PI / 4, x * -.12)).add(new THREE.ConeGeometry(.38, .75, 4), '#ff6ab4', Kit.m(x * 1.32, 1.48, .32, 0, Math.PI / 4, x * -.12)); for (const y of [-.12, .1]) k.box(.75, .05, .05, x * 1.15, -.55 + y, .62, '#ffffff', [0, 0, x * y * 1.6], { grad: 0 }); }
       for (let i = 0; i < 7; i++) k.cyl(.17, .19, .45, 8, 1.9 + Math.sin(i * .55) * .5, -.7 + i * .36, -.55, i % 2 ? '#ff7a1a' : '#ffd21a', [0, 0, -.45 + i * .16]);
     }
+    if (this.song.mascot === 'fiesta') { // street cap tilted to one side, gold chain with a star
+      const g = new THREE.SphereGeometry(1.15, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2); k.add(g, '#1ad0ff', Kit.m(-.35, 1.62, .1, 0, 0, .16, 1.25, .85, 1)).box(1.9, .14, 1.0, -.5, 1.66, 1.1, '#ff2f8e', [.1, .25, .16]).ball(.16, 1, -.52, 2.6, .1, '#ffe21a').box(.7, .4, .1, -.45, 2.05, 1.16, '#ffffff', [-.45, 0, .16]);
+      for (let i = 0; i < 17; i++) { const a = Math.PI * (i / 16), X = -1.75 * Math.cos(a); k.ball(.13, 1, X, -.42 - .62 * Math.sin(a), .66, i % 2 ? '#fff0a0' : '#ffc000', [1, 1, 1], { grad: 0 }); }
+      const st = new THREE.Shape(); for (let q = 0; q < 10; q++) { const r = q % 2 ? .17 : .38, a = q * TAU / 10 + Math.PI / 2; q ? st.lineTo(r * Math.cos(a), r * Math.sin(a)) : st.moveTo(r * Math.cos(a), r * Math.sin(a)); } k.add(new THREE.ExtrudeGeometry(st, { depth: .14, bevelEnabled: false }), '#ffd21a', Kit.m(0, -1.3, .66), { grad: 0 });
+    }
     body.add(mesh(k.geo())); this.eyes = [];
     const eye = new Kit().cyl(.72, .72, .14, 12, 0, 0, 0, '#ffffff', [Math.PI / 2, 0, 0]).cyl(.55, .55, .18, 12, 0, 0, .02, '#7a1aff', [Math.PI / 2, 0, 0]).cyl(.3, .3, .22, 8, 0, 0, .04, '#1a0040', [Math.PI / 2, 0, 0]).box(.16, .16, .05, -.12, .14, .17, '#ffffff').geo();
     for (const x of [-1, 1]) { const e = mesh(eye); e.position.set(x * .98, .12, .55); body.add(e); this.eyes.push(e); }
     this.arms = [-1, 1].map(x => { const a = mesh(new Kit().cyl(.16, .16, 1.3, 6, x * .6, 0, 0, '#ff7a1a', [0, 0, Math.PI / 2]).cyl(.22, .22, .24, 6, x * 1.02, 0, 0, '#ffffff', [0, 0, Math.PI / 2]).ball(.32, 0, x * 1.38, 0, 0, '#ffffff').geo()); a.position.set(x * 1.7, .05, 0); body.add(a); return a; });
-    this.legs = [-1, 1].map(x => { const leg = mesh(new Kit().cyl(.17, .17, 1.2, 6, 0, -.55, 0, '#ff7a1a').geo()), sh = mesh(sneakerGeo(x < 0 ? '#ff2f9e' : '#12c8ff', x < 0 ? '#ffee1a' : '#a8ff1a', -x)); sh.rotation.y = Math.PI; sh.position.set(0, -1.75, .25); sh.scale.setScalar(.78); const g = group(leg, sh); g.position.set(x * .85, -1, 0); B.add(g); return g; });
+    this.legs = [-1, 1].map(x => { const leg = mesh(new Kit().cyl(.17, .17, 1.2, 6, 0, -.55, 0, '#ff7a1a').geo()), sh = mesh(sneakerGeo(...shoe(x), -x)); sh.rotation.y = Math.PI; sh.position.set(0, -1.75, .25); sh.scale.setScalar(.78); const g = group(leg, sh); g.position.set(x * .85, -1, 0); B.add(g); return g; });
     B.add(body); s.add(B);
     this.disc = mesh(new Kit().cyl(2.6, 2.0, .4, 10, 0, 0, 0, '#ffffff', [0, 0, 0], { facet: ['#ff2f9e', '#19e3ff', '#ffee1a', '#7a1aff', '#ffffff'] }).geo()); s.add(this.disc);
   }
@@ -456,7 +464,7 @@ export class Game {
     const S = this.song, sec = S.sections[si]; let st = null; for (const s of this.states) { if (s.beat <= beat) st = s; else break; } st = st || { combo: 0, mult: 1, score: 0, beat: -9 };
     const age = (beat - st.beat) * this.spb, end = S.endBeat, dark = '#1a0038', end1 = beat > end + 2;
     // score bar
-    const lead = beat < 7.6;
+    const CB = S.countBeat ?? 4, lead = beat < CB + 3.6;
     if (!lead && !end1) {
       const prevScore = (this.states[st.combo - 2] || { score: 0 }).score, sc = Math.round(lerp(prevScore, st.score, clamp(age / .15)));
       x.fillStyle = dark; x.fillRect(12, 46, 104, 17); x.fillStyle = T.L; x.fillRect(12, 46, 104, 1); x.fillRect(12, 62, 104, 1); text(x, String(sc).padStart(6, '0'), 14, 55, 2, { align: 'left', top: '#ffffff', bottom: '#ffee5a', outline: null });
@@ -470,11 +478,11 @@ export class Game {
     // stage banner slides side to side
     const into = beat - sec.bar * 4; if (si > 0 && into < 5) { const k = into < .7 ? 1 - ease(into / .7) : into > 4.2 ? -Math.pow((into - 4.2) / .8, 2) : 0, dir = si % 2 ? 1 : -1, X = 104 + dir * k * 240; const bh = Math.round(17 * clamp(1.6 * (1 - Math.abs(k)))); x.fillStyle = dark; x.fillRect(0, 114 - bh, W, bh * 2); x.fillStyle = T.L; x.fillRect(0, 113 - bh, W, 2); x.fillStyle = T.R; x.fillRect(0, 113 + bh, W, 2); if (bh > 15) text(x, 'STAGE ' + (si + 1), 208 - X, 105, 1, { top: '#ffffff', outline: null, bold: true }); if (bh > 15) text(x, sec.name, X, 119, 2, { top: '#ffffff', bottom: T.R, outline: null }); }
     // intro: title, lane labels, count-in
-    if (beat < 9) {
-      const out = clamp((beat - 6.6) / 1), sx = Math.sin(beat * Math.PI / 2) * 5, Y = 70 - out * 160;
+    if (beat < CB + 5) {
+      const out = clamp((beat - CB - 2.6) / 1), sx = Math.sin(beat * Math.PI / 2) * 5, Y = 70 - out * 160;
       text(x, 'SOLE', 108 + sx, Y, 7, { top: '#ffffff', bottom: '#ff4fb8', outline: dark, shadow: '#ff1f8a' }); text(x, 'SWAY', 108 - sx, Y + 54, 7, { top: '#ffffff', bottom: '#22e0ff', outline: dark, shadow: '#0a8aff' });
-      if (beat < 8) for (const l of [-1, 1]) { const on = Math.floor(((beat % 2) + 2) % 2) === (l < 0 ? 0 : 1), X = 108 + l * 50, by = 192 + (on ? 3 : 0); text(x, l < 0 ? 'LEFT' : 'RIGHT', X, by, 2, { top: '#ffffff', bottom: on ? '#ffee1a' : (l < 0 ? '#ff7ac8' : '#5ae8ff'), outline: dark, bold: true }); text(x, 'FOOT', X, by + 17, 2, { top: '#ffffff', bottom: on ? '#ffee1a' : (l < 0 ? '#ff7ac8' : '#5ae8ff'), outline: dark, bold: true }); }
-      if (beat >= 4 && beat < 8.8) { const n = Math.floor(beat) - 4, f = beat - Math.floor(beat), w = ['3', '2', '1', 'GO!', 'GO!'][n]; if (w) text(x, w, 108, 172, 5, { top: '#ffffff', bottom: '#ffee1a', outline: dark, shadow: '#ff7a1a', bold: true, zoom: 1 + .5 * (1 - ease(f / .35)) * (n < 4 ? 1 : 0) }); }
+      if (beat < CB + 4) for (const l of [-1, 1]) { const on = Math.floor(((beat % 2) + 2) % 2) === (l < 0 ? 0 : 1), X = 108 + l * 50, by = 192 + (on ? 3 : 0); text(x, l < 0 ? 'LEFT' : 'RIGHT', X, by, 2, { top: '#ffffff', bottom: on ? '#ffee1a' : (l < 0 ? '#ff7ac8' : '#5ae8ff'), outline: dark, bold: true }); text(x, 'FOOT', X, by + 17, 2, { top: '#ffffff', bottom: on ? '#ffee1a' : (l < 0 ? '#ff7ac8' : '#5ae8ff'), outline: dark, bold: true }); }
+      if (beat >= CB && beat < CB + 4.8) { const n = Math.floor(beat) - CB, f = beat - Math.floor(beat), w = ['3', '2', '1', 'GO!', 'GO!'][n]; if (w) text(x, w, 108, 172, 5, { top: '#ffffff', bottom: '#ffee1a', outline: dark, shadow: '#ff7a1a', bold: true, zoom: 1 + .5 * (1 - ease(f / .35)) * (n < 4 ? 1 : 0) }); }
     }
     // results
     if (beat > end + 1) { const k = ease((beat - end - 1) / 1), Y = lerp(-90, 77, k), n = this.states.length; text(x, 'STAGE CLEAR!', 104, Y - 24, 2, { top: '#ffffff', bottom: '#ffee1a', outline: dark, shadow: '#ff1f8a' }); text(x, 'S', 60, Y + 14, 6, { top: '#ffffff', bottom: '#ffd21a', outline: dark, shadow: '#ff7a1a', bold: true }); text(x, 'FULL COMBO', 134, Y + 2, 1, { top: '#ffffff', bottom: '#38ffc4', outline: dark, bold: true }); text(x, n + '/' + n, 134, Y + 16, 2, { top: '#ffffff', bottom: '#ff6ac8', outline: dark }); text(x, String(st.score), 134, Y + 32, 1, { top: '#ffee5a', outline: dark, bold: true });
