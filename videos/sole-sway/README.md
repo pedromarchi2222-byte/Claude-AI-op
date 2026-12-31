@@ -40,6 +40,6 @@ Every new song is measured before it is charted:
 4. Being on the beat clock is not enough: map which sixteenths of each bar carry the kick, snare and main riff, and put the steps there.
 5. Several masters can share title, cover and length in Instagram. A screen recording with sound of the song playing there from 0:00 settles which one it is, and covers the whole song.
 6. Slide the finished steps from -0.3 s to +0.3 s against the recording: the best fit must be at 0 in every section.
-4. Place steps only on real hits, then check each step, and the finished video, against the recording.
+7. Place steps only on real hits, then check each step, and the finished video, against the recording.
 
 Excerpts are for measuring only: they are never committed or put in a video.
