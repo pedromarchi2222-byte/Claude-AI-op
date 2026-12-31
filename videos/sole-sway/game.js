@@ -462,7 +462,7 @@ export class Game {
 
   hud(x, beat, t, si, T) {
     const S = this.song, sec = S.sections[si]; let st = null; for (const s of this.states) { if (s.beat <= beat) st = s; else break; } st = st || { combo: 0, mult: 1, score: 0, beat: -9 };
-    const age = (beat - st.beat) * this.spb, end = S.endBeat, dark = '#1a0038', end1 = beat > end + 2;
+    const age = (beat - st.beat) * this.spb, end = S.endBeat, dark = '#1a0038', end1 = beat > end + 1; // score leaves as the results card drops in
     // score bar
     const CB = S.countBeat ?? 4, lead = beat < CB + 3.6;
     if (!lead && !end1) {
