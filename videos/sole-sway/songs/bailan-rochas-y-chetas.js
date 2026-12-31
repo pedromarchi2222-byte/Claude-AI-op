@@ -1,12 +1,14 @@
 // Timing data only (beat clock, section lengths, step chart). No audio, melody or lyrics of the song are stored here.
 // Beat clock measured from official 30 s excerpts of the 3:00.5 release: exactly 202 BPM (2 x 101), first beat at 0.2105 s.
 // The 2:58.6 release is the same recording starting 0.247 s later.
-// Grid: 8 slots per bar = 0.1485 s each. The song hits slots 0 and 4 (main beats) plus pickups on the slot before or after them;
-// steps sit only on those hits.
+// Slots are not an even grid: the percussion swings. Each main beat (4 slots) hits at 0, 142, 250 and 414 ms, set in `groove`
+// as positions in fast beats. Steps sit only on hits measured in the recording; 0:18-0:26 and after 1:17 were not measured and
+// continue the same clock and pattern.
 export default {
   id: 'bailan-rochas-y-chetas',
   bpm: 202,
   offset: 0.2105,
+  groove: [0, .478, .848, 1.394],
   duration: 83.2,
   hd: true,
   unitsPerBeat: 4.2,
@@ -28,44 +30,44 @@ export default {
     // STREET BLOCK - quiet opening, drums enter at 0:05
     '........', '........',
     '........', '........',
-    'L...R...', 'L...R...',
-    'L.R.L...', 'R.L.R...',
+    'L...R...', 'L...R.L.',
+    'R..LR...', 'L..RL.R.',
     // GOLD CLUB
-    'L.R.L.R.', 'L.R.L...',
-    'R.L.R.L.', 'R..LR...',
+    'L..RL.R.', 'L..RL.R.',
+    'L..RL.R.', 'L..RL.R.',
     'L...R...', 'L..RL...',
-    'R..LR...', 'L...R...',
-    'L..RL...', 'R..LR...',
-    'L..RL...', 'R..LR...',
+    'R...L..R', 'L...R...',
+    'L...R...', 'L..RL...',
+    'R...L...', 'R..LR...',
     // TWO WORLDS
     'L..RL...', 'R..LR...',
-    'L..RL...', 'RL.RL...',
-    'R...L...', 'R..LR...',
-    'L..RL...', 'RL.RL..R',
-    'L..RL...', 'RL.RL...',
+    'L..RL.R.', 'L..RL.R.',
+    'L..RL.R.', 'L..RL.R.',
+    'L..RL.R.', 'LR.LR...',
+    'L..RL...', 'R..LR...',
     // DRUM FEVER - double stomps
-    'B...B...', 'R..LR..L',
-    'R..LR...', 'LR.LR...',
-    'B...B...', 'L..RL..R',
+    'B...B...', 'L..RL.R.',
+    'L...R.L.', 'R..LR...',
+    'B...B...', 'L..RL.R.',
     // BIG SPEAKER - the band stops at 0:50, freeze until it returns at 0:53.7
-    'L...R...', 'LR.LR...',
-    'L..RL...', 'RL.RL...',
-    'R..LR..L', 'R..LR...',
+    'L...R...', 'LR.LR.L.',
+    'R..LR...', 'LR.LR.L.',
+    'R.L.R.L.', 'RL.RL...',
     'B.......', '........',
-    '........', 'B..LR..L',
+    '........', 'B..RL.R.',
     // CARNIVAL
-    'R..LR...', 'L..RL..R',
-    'L..RL...', 'RL.RL...',
-    'RL.RL...', 'R..LR...',
-    'L...R...', 'L...R..L',
-    'R..LR...', 'L..RL...',
-    'R..LR...', 'L..RL...',
-    'R..LR...', 'L..RL...',
+    'L..RL.R.', 'L..RL.R.',
+    'L..RL.R.', 'L...R.L.',
+    'RL.RL.R.', 'L...R...',
+    'L...R..L', 'R..LR...',
+    'L..RL.R.', 'L.R.L.R.',
+    'L.......', 'R..LR.L.',
+    '...RL.R.', 'L..RL.R.',
     // SUNRISE
-    'R..LR..L', 'R...L...',
-    'RL.RL...', 'R..LR...',
-    'LR.LR..L', 'R...L...',
-    'R...L...', 'B.......',
+    '...LR.L.', 'R...L...',
+    'R..LR.L.', 'R.L.R...',
+    'LR.LR.L.', 'R..LR...',
+    'L...R...', 'B.......',
     '........', '........',
   ],
 };

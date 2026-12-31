@@ -1,6 +1,8 @@
 # Original arrangement, D minor, 202 BPM double-time electronic cumbia. Runs inside audio.py. Own melody and chords.
 # The tune is written on a half-time clock (1 unit = 2 fast beats), so the config's beats are halved here.
 SPB *= 2; cfg['notes'] = [{**n, 'beat': n['beat'] / 2, 'len': n['len'] / 2} for n in cfg['notes']]; cfg['sections'] = [{**s, 'bar': s['bar'] / 2} for s in cfg['sections']]
+_put, _sw = put, {.25: .239, .5: .424, .75: .697}         # same swing as the chart: 142, 250 and 414 ms after each main beat
+def put(b, *a): _put(int(b // 1) + _sw.get(round(b % 1, 3), b % 1), *a)
 CH = [([62, 65, 69, 74], 38), ([62, 67, 70, 74], 43), ([61, 64, 69, 73], 33), ([62, 65, 69, 74], 38)]
 CH2 = [([62, 65, 70, 74], 34), ([60, 65, 69, 72], 41), ([61, 64, 67, 73], 33), ([62, 65, 69, 74], 38)]
 K, CL, H = kick(), clap(), hat(.02)

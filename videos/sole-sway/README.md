@@ -25,4 +25,5 @@ New song: copy a file in `songs/` plus its `.track.py` (original arrangement), s
 barrio, velvet, split, drums, sound, carnival, sunrise) and write the chart.
 Double-time songs (e.g. 202 BPM): `countStep: 2` keeps the count-in and stage banners readable.
 `stops` shows a sign while the band drops out. Chart from the recording, not from the tempo alone: measure the first beat (`offset`)
-and which 16ths the drums really hit, then place steps only there.
+and where inside each beat the drums really hit, then place steps only there. `groove` holds those positions when the drums swing
+(four slots per two beats, in beats) instead of falling on an even grid.

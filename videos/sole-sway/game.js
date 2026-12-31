@@ -33,7 +33,7 @@ const ROUND = new Set(['pump', 'city', ...ROUND2, ...ROUND3]);
 export function buildNotes(song) {
   const notes = [];
   song.chart.forEach((bar, bi) => [...bar].forEach((ch, i) => {
-    const beat = bi * 4 + i / 2; let len = 0;
+    const beat = song.groove ? bi * 4 + (i >> 2) * 2 + song.groove[i % 4] : bi * 4 + i / 2; let len = 0;   // groove: swung slot positions
     if (ch === 'l' || ch === 'r') { let k = i + 1; while (bar[k] === '=') k++; len = (k - i) / 2 - .5; }
     if ('LlB'.includes(ch)) notes.push({ beat, lane: -1, len, both: ch === 'B' });
     if ('RrB'.includes(ch)) notes.push({ beat, lane: 1, len, both: ch === 'B' });
