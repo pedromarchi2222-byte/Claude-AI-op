@@ -22,7 +22,7 @@ ffmpeg -i hd.mkv -i track.wav -c:v copy -af volume=-2.2dB -c:a aac -b:a 256k out
 
 New song: copy a file in `songs/` plus its `.track.py` (original arrangement), set `bpm`, `offset` (seconds until the first beat), `duration`,
 `sections` (themes: club, beach, pump, tunnel, disco, candy, city, kitty, silver, mic, sugar, keys, mega, encore,
-barrio, velvet, split, drums, sound, carnival, sunrise, the dark set road, thunder, chapel, cliff, ember, wings, light, the gothic set piano, frost, gates, rain, clock, beat, eye, roses, and the neon set static, laser, xray, quiet, seams, engine, glass, train, flare) and write the chart. Stage names must be unique across all packs: a repeated name silently replaces the older stage.
+barrio, velvet, split, drums, sound, carnival, sunrise, the dark set road, thunder, chapel, cliff, ember, wings, light, the gothic set piano, frost, gates, rain, clock, beat, eye, roses, and the neon set static, laser, xray, quiet, seams, engine, glass, train, flare, and the hard techno Atlantis set descent, portal, core, leviathan, trench, trident, kraken, foundry, maelstrom, risen) and write the chart. Stage names must be unique across all packs: a repeated name silently replaces the older stage.
 Double-time songs (e.g. 202 BPM): `countStep: 2` keeps the count-in and stage banners readable.
 `stops` shows a sign while the band drops out. Chart from the recording, not from the tempo alone: measure the first beat (`offset`)
 and where inside each beat the drums really hit, then place steps only there. `groove` holds those positions when the drums swing
@@ -31,6 +31,8 @@ Songs without a fixed tempo: `beats` lists the measured time of every beat and r
 `dark: true` turns on the dark grading, rain and `ui` colours. With it, `stops` also black out the screen until the band returns.
 A remaster that runs at another speed gets its own small file that reuses the chart (`bring-me-to-life-2023`).
 `sung` lists steps in seconds, with the length of held notes, for parts that follow the voice instead of the drums. Measure them from the separated voice (vowel start of each syllable): singers are often a little off the grid.
+`hard: { from, to }` (beats) adds a camera punch, shake and colour split on every kick and a glitch on each new stage. `wavy` turns held notes into waves at the lead's vibrato speed. `tips` shows short call-outs.
+A song file can also build its steps from bar patterns (`atlantis`: one foot holds the lead's note, the other steps on the beat, and the feet swap with each new note).
 A bar in `chart` has 8 slots (eighth notes) or 16 (sixteenth notes). Use 16 when the drums hit between the eighths (`bring-me-to-life`).
 
 Every new song is measured before it is charted:
@@ -48,3 +50,4 @@ Every new song is measured before it is charted:
 9. Few, clear tiles: about 1.5 steps per second on average. Turn long notes into holds instead of adding steps.
 
 Excerpts are for measuring only: they are never committed or put in a video.
+When the player supplies the song as a file, that sound goes into the delivered video as it is (`-c:a copy`), with nothing composed on top. This repository is public, so it only holds a silent version of such videos.

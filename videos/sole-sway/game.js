@@ -8,6 +8,7 @@ import { THEMES3, ROUND3, SKY3, makeProps3, tile3, ground3 } from './stages3.js'
 import { THEMES4, ROUND4, SKY4, makeProps4, tile4, ground4 } from './stages4.js';
 import { THEMES5, ROUND5, SKY5, makeProps5, tile5, ground5 } from './stages5.js';
 import { THEMES6, ROUND6, SKY6, makeProps6, tile6, ground6 } from './stages6.js';
+import { THEMES7, ROUND7, SKY7, makeProps7, tile7, ground7 } from './stages7.js';
 
 THREE.ColorManagement.enabled = false;
 export const W = 216, H = 384;             // low-res frame, upscaled x5 to 1080x1920
@@ -30,9 +31,9 @@ export const THEMES = {
   disco:  { sky: 4, fog: '#ff2f9a', L: '#ff2f6e', R: '#19e3ff', rail: ['#ffee1a', '#19e3ff'], floor: ['#2c0a78', '#5a14c0'], ground: ['#ff2fb0', '#7a1aff'], sway: 1.25 },
   candy:  { sky: 5, fog: '#ff5ac8', L: '#ff6a2a', R: '#22ff9a', rail: ['#ffffff', '#ff2f9e'], floor: ['#5a12a8', '#8a1ad0'], ground: ['#12c8ff', '#ff4fc0'], sway: 1.45 },
   city:   { sky: 6, fog: '#4a22e0', L: '#ff4fe0', R: '#38ffc4', rail: ['#38ffc4', '#ff4fe0'], floor: ['#140a5a', '#281490'], ground: ['#1c0f78', '#3018a8'], sway: .6 },
-  ...THEMES2, ...THEMES3, ...THEMES4, ...THEMES5, ...THEMES6,
+  ...THEMES2, ...THEMES3, ...THEMES4, ...THEMES5, ...THEMES6, ...THEMES7,
 };
-const ROUND = new Set(['pump', 'city', ...ROUND2, ...ROUND3, ...ROUND4, ...ROUND5, ...ROUND6]);
+const ROUND = new Set(['pump', 'city', ...ROUND2, ...ROUND3, ...ROUND4, ...ROUND5, ...ROUND6, ...ROUND7]);
 
 // ---------------------------------------------------------------- chart
 export function buildNotes(song) {
@@ -131,7 +132,7 @@ function tileTex(theme, lane) {
     if (theme === 'disco') { for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { const r = rnd(i * 9 + j * 31 + lane); x.fillStyle = r > .75 ? '#ffffff' : r > .45 ? l : r > .2 ? c : d; x.fillRect(i * 8, j * 8, 7, 7); } }
     if (theme === 'candy') { for (let i = -64; i < 64; i += 16) { x.fillStyle = (i / 16) % 2 ? '#ffffff' : l; for (let y = 0; y < 64; y++) x.fillRect(i + y, y, 8, 1); } }
     if (theme === 'city') { x.fillStyle = d; for (let a = 0; a < 16; a += 2) { x.beginPath(); x.moveTo(32, 32); x.arc(32, 32, 32, a * TAU / 16, (a + 1) * TAU / 16); x.fill(); } }
-    tile3(x, theme, { c, d, l, lane, rnd, TAU }); tile4(x, theme, { c, d, l, lane, rnd, TAU }); tile5(x, theme, { c, d, l, lane, rnd, TAU }); tile6(x, theme, { c, d, l, lane, rnd, TAU });
+    tile3(x, theme, { c, d, l, lane, rnd, TAU }); tile4(x, theme, { c, d, l, lane, rnd, TAU }); tile5(x, theme, { c, d, l, lane, rnd, TAU }); tile6(x, theme, { c, d, l, lane, rnd, TAU }); tile7(x, theme, { c, d, l, lane, rnd, TAU });
     if (theme === 'kitty') { x.fillStyle = l; for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) { x.beginPath(); x.arc(i * 16 + (j % 2) * 8, j * 16, 4.5, 0, TAU); x.fill(); } }
     if (theme === 'silver') { for (let y = 0; y < 64; y++) { x.fillStyle = mix(c, '#ffffff', .5 + .5 * Math.sin(y / 64 * TAU * 2.2)); x.fillRect(0, y, 64, 1); } }
     if (theme === 'mic') { for (let q = 30; q > 3; q -= 3) { x.fillStyle = q % 2 ? c : d; x.beginPath(); x.arc(32, 32, q, 0, TAU); x.fill(); } }
@@ -159,7 +160,7 @@ function groundTex(theme) {
   const T = THEMES[theme], [a, b] = T.ground;
   return tex(x => {
     x.fillStyle = a; x.fillRect(0, 0, 64, 64); x.fillStyle = b;
-    if (ground3(x, theme, { a, b, rnd }) || ground4(x, theme, { a, b, rnd }) || ground5(x, theme, { a, b, rnd }) || ground6(x, theme, { a, b, rnd })) return;
+    if (ground3(x, theme, { a, b, rnd }) || ground4(x, theme, { a, b, rnd }) || ground5(x, theme, { a, b, rnd }) || ground6(x, theme, { a, b, rnd }) || ground7(x, theme, { a, b, rnd })) return;
     if (theme === 'beach') { for (let y = 0; y < 64; y++) for (let i = 0; i < 64; i++) if ((y + Math.round(3 * Math.sin(i / 64 * TAU * 2))) % 16 < 3) { x.fillStyle = '#d8ffff'; x.fillRect(i, y, 1, 1); } else if ((y + Math.round(3 * Math.sin(i / 64 * TAU * 2 + 1))) % 16 < 8) { x.fillStyle = b; x.fillRect(i, y, 1, 1); } }
     else if (theme === 'disco') { const p = ['#ff2fb0', '#7a1aff', '#19c8ff', '#ffdf1a', '#ff5a2a', '#2aff9a']; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { x.fillStyle = p[Math.floor(rnd(i * 7 + j * 13) * 6)]; x.fillRect(i * 16, j * 16, 15, 15); } }
     else if (theme === 'candy') { for (let y = 0; y < 64; y++) for (let i = 0; i < 64; i++) if ((i + y) % 32 < 16) x.fillRect(i, y, 1, 1); }
@@ -259,7 +260,8 @@ const PROPS = {
     return { obj: group(m, cap), anim: t => { const k = h * (.82 + .24 * Math.abs(Math.sin(t * Math.PI / 2 + i * 1.7)) + .1 * pulse(t)); m.scale.y = k; cap.position.y = k - 1.1; } };
   },
 };
-let K2 = null; const props = k => PROPS[k] || (K2 ||= (T => ({ ...makeProps2(T), ...makeProps3(T), ...makeProps4(T), ...makeProps5(T), ...makeProps6(T) }))({ THREE, Kit, mesh, group, once, mat, tex, white, pulse, stomp, rnd, sneakerGeo, heartGeo, starGeo, disco: PROPS.disco, TAU }))[k];
+let K2 = null; const props = k => PROPS[k] || (K2 ||= (T => ({ ...makeProps2(T), ...makeProps3(T), ...makeProps4(T), ...makeProps5(T), ...makeProps6(T), ...makeProps7(T) }))({ THREE, Kit, mesh, group, once, mat, tex, white, pulse, stomp, rnd, sneakerGeo, heartGeo, starGeo, disco: PROPS.disco, TAU }))[k];
+const kick = b => Math.pow(1 - (((b % 1) + 1) % 1), 3);                             // every beat: moves things, never brightens large areas
 const pulse = b => Math.pow(1 - (((b % 2) + 2) % 2) / 2, 3);                     // half-time pulse (1.3 Hz)
 const stomp = (b, p) => { const k = (((b / p) % 1) + 1) % 1; return 4 * k * (1 - k); }; // hop arc
 
@@ -270,8 +272,8 @@ vec3 hue(float h){ return clamp(abs(mod(h*6.+vec3(0.,4.,2.),6.)-3.)-1.,0.,1.); }
 vec3 vivid(float h){ vec3 c=hue(h); return mix(vec3(dot(c,vec3(.33))),c,1.)*.92+.08*c.gbr; }
 vec3 band(float v,vec3 a,vec3 b,vec3 c,vec3 d){ v=fract(v)*4.; return v<1.?a:v<2.?b:v<3.?c:d; }
 float h21(vec2 p){ return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5); }
-${SKY2}${SKY3}${SKY4}${SKY5}${SKY6}vec3 sky(float m,vec2 uv){
-  vec2 p=(uv-vec2(.5+uSx*.10,.63))*vec2(uR.x/uR.y,1.); float r=length(p),a=atan(p.y,p.x)/TAU; vec3 c; if(m>35.5) return sky6(m,uv,p,r,a); if(m>27.5) return sky5(m,uv,p,r,a); if(m>20.5) return sky4(m,uv,p,r,a); if(m>13.5) return sky3(m,uv,p,r,a); if(m>6.5) return sky2(m,uv,p,r,a);
+${SKY2}${SKY3}${SKY4}${SKY5}${SKY6}${SKY7}vec3 sky(float m,vec2 uv){
+  vec2 p=(uv-vec2(.5+uSx*.10,.63))*vec2(uR.x/uR.y,1.); float r=length(p),a=atan(p.y,p.x)/TAU; vec3 c; if(m>44.5) return sky7(m,uv,p,r,a); if(m>35.5) return sky6(m,uv,p,r,a); if(m>27.5) return sky5(m,uv,p,r,a); if(m>20.5) return sky4(m,uv,p,r,a); if(m>13.5) return sky3(m,uv,p,r,a); if(m>6.5) return sky2(m,uv,p,r,a);
   if(m<.5){ c=band(log(r+.03)*1.1-uB*.125+a*2.,vec3(.20,.0,.52),vec3(1.,.10,.66),vec3(.48,.06,1.),vec3(.0,.86,1.)); c=mix(c,vec3(.48,.06,.77),smoothstep(.12,.0,r)); }
   else if(m<1.5){ float y=uv.y; c=mix(vec3(1.,.42,.30),mix(vec3(1.,.16,.55),vec3(.40,.05,.85),smoothstep(.78,1.02,y)),smoothstep(.6,.80,y)); c=floor(c*7.+.5)/7.;
     float s=fract(a*7.+uB*.02); if(s<.5) c=mix(c,vec3(1.,.62,.15),.38*smoothstep(.75,.2,r));
@@ -312,8 +314,8 @@ export class Game {
       this.brightM = sh('uniform sampler2D t; uniform vec2 d; varying vec2 v; void main(){ vec3 c=vec3(0.); for(int i=0;i<4;i++){ vec2 o=vec2(float(i-(i/2)*2)-.5,float(i/2)-.5)*2.; c+=texture2D(t,v+o*d).rgb; } c*=.25; float m=max(c.r,max(c.g,c.b)),n=min(c.r,min(c.g,c.b)); gl_FragColor=vec4(c*smoothstep(.72,1.05,m*.75+n*.35),1.); }', { t: { value: this.rt.texture }, d: { value: new THREE.Vector2(1 / RW, 1 / RH) } });
       this.blurM = sh('uniform sampler2D t; uniform vec2 d; varying vec2 v; void main(){ vec3 c=texture2D(t,v).rgb*.2; for(int i=1;i<6;i++){ float f=float(i),w=.2*exp(-f*f*.09); c+=(texture2D(t,v+d*f*1.4).rgb+texture2D(t,v-d*f*1.4).rgb)*w*.72; } gl_FragColor=vec4(c,1.); }', { t: { value: null }, d: { value: new THREE.Vector2() } });
       this.brightS = mk(this.brightM); this.blurS = mk(this.blurM);
-      this.post = sh(`uniform sampler2D t,b,h; uniform float uFlash,uP,uDark,uRain,uB,uHush; varying vec2 v; float h1(vec2 p){ return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5); } void main(){ vec3 c=texture2D(t,v).rgb; float g=dot(c,vec3(.3,.59,.11)); c=mix(vec3(g),c,1.14); vec3 bl=texture2D(b,v).rgb; c=1.-(1.-clamp(c,0.,1.))*(1.-bl*(.34+.10*uP)); vec2 q=(v-.5)*vec2(.9,1.); c*=1.-.22*smoothstep(.34,.74,length(q)); if(uDark>.5){ c*=1.-.50*smoothstep(.26,.70,length(q)); c=mix(c*vec3(.94,.95,1.04),c*vec3(1.05,1.,.94),smoothstep(.1,.7,dot(c,vec3(.3,.59,.11))));
- for(int i=0;i<2;i++){ float f=float(i); vec2 w=vec2(v.x*(46.+26.*f)+v.y*(7.+3.*f),v.y*(5.+2.*f)+uB*(5.5+2.*f)),g=floor(w); float k=h1(vec2(g.x,floor(w.y+h1(vec2(g.x,f))*9.)+f*31.)); w=vec2(fract(w.x)-.5,fract(w.y+h1(vec2(g.x,f))*9.)); if(k>.72&&abs(w.x)<.045+.02*f&&w.y<.42) c+=uRain*(.17-.05*f)*vec3(.70,.82,1.)*smoothstep(0.,.2,w.y); } c*=1.-.66*uHush*smoothstep(-.12,.42,length(q)+.15); } c=mix(c,vec3(1.),uFlash); vec4 u=texture2D(h,v); c=c*(1.-u.a)+u.rgb; gl_FragColor=vec4(clamp(c,0.,1.),1.); }`, { t: { value: this.rt.texture }, b: { value: this.b1.texture }, h: { value: this.hudT }, uFlash: { value: 0 }, uP: { value: 0 }, uDark: { value: 0 }, uRain: { value: 0 }, uB: { value: 0 }, uHush: { value: 0 } });
+      this.post = sh(`uniform sampler2D t,b,h; uniform float uFlash,uP,uDark,uRain,uB,uHush,uHard,uKick,uGl; varying vec2 v; float h1(vec2 p){ return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5); } void main(){ vec3 c=texture2D(t,v).rgb; vec2 vg=vec2(0.); if(uHard>.5){ float sl=floor(v.y*26.),st=floor(uB*8.); vg.x=uGl*step(.50,h1(vec2(sl,st)))*(h1(vec2(sl,st+7.))-.5)*.22; vec2 w=.5+(v-.5)*(1.-.020*uKick)+vg,ds=(v-.5)*(.0016+.0085*uKick+.030*uGl); c=vec3(texture2D(t,w+ds).r,texture2D(t,w).g,texture2D(t,w-ds).b); c=mix(c,c*c*(3.-2.*c),.30); c*=.955+.045*step(.5,fract(v.y*320.)); } float g=dot(c,vec3(.3,.59,.11)); c=mix(vec3(g),c,1.14); vec3 bl=texture2D(b,v).rgb; c=1.-(1.-clamp(c,0.,1.))*(1.-bl*(.34+.10*uP)); vec2 q=(v-.5)*vec2(.9,1.); c*=1.-.22*smoothstep(.34,.74,length(q)); if(uDark>.5){ c*=1.-.50*smoothstep(.26,.70,length(q)); c=mix(c*vec3(.94,.95,1.04),c*vec3(1.05,1.,.94),smoothstep(.1,.7,dot(c,vec3(.3,.59,.11))));
+ for(int i=0;i<2;i++){ float f=float(i); vec2 w=vec2(v.x*(46.+26.*f)+v.y*(7.+3.*f),v.y*(5.+2.*f)+uB*(5.5+2.*f)),g=floor(w); float k=h1(vec2(g.x,floor(w.y+h1(vec2(g.x,f))*9.)+f*31.)); w=vec2(fract(w.x)-.5,fract(w.y+h1(vec2(g.x,f))*9.)); if(k>.72&&abs(w.x)<.045+.02*f&&w.y<.42) c+=uRain*(.17-.05*f)*vec3(.70,.82,1.)*smoothstep(0.,.2,w.y); } c*=1.-.66*uHush*smoothstep(-.12,.42,length(q)+.15); } c=mix(c,vec3(1.),uFlash); vec4 u=texture2D(h,v+vg*.6); c=c*(1.-u.a)+u.rgb; gl_FragColor=vec4(clamp(c,0.,1.),1.); }`, { t: { value: this.rt.texture }, b: { value: this.b1.texture }, h: { value: this.hudT }, uFlash: { value: 0 }, uP: { value: 0 }, uDark: { value: 0 }, uRain: { value: 0 }, uB: { value: 0 }, uHush: { value: 0 }, uHard: { value: 0 }, uKick: { value: 0 }, uGl: { value: 0 } });
     }
     this.skyS = mk(this.sky); this.postS = mk(this.post); this.scene = new THREE.Scene();
     this.buildWorld(); this.buildActors(); this.scoreTable(); if (hd) this.hdExtras();
@@ -352,6 +354,7 @@ export class Game {
       const k = this.theme(n.beat), m = this.tm[k + n.lane], rd = ROUND.has(k), g = new THREE.Group();
       const s = mesh(rd ? tileCyl : tileBox, m.side), t = mesh(rd ? disc : top, m.top); s.position.y = .17; t.position.y = .33; g.add(s, t); g.position.x = n.lane * LX;
       let trail = null; if (n.len) { trail = group(mesh(new Kit().box(1.0, .16, 1, 0, .1, -.5, '#fff', [0, 0, 0], { grad: 0 }).geo(), m.hold), mesh(new Kit().box(.4, .18, 1, 0, .11, -.5, '#fff', [0, 0, 0], { grad: 0 }).geo(), m.hot)); trail.position.x = n.lane * LX; w.add(trail); trail.visible = false; }
+      if (n.len && this.song.wavy) { w.remove(trail); trail = group(...[[.86, .12, m.hold], [.34, .15, m.hot]].map(([W2, y, mt]) => { const o = mesh(white(new THREE.PlaneGeometry(W2, 1, 1, 48).rotateX(-Math.PI / 2)), mt); o.position.y = y; o.userData.w = W2; return o; })); trail.position.x = n.lane * LX; trail.userData.wavy = true; w.add(trail); trail.visible = false; }
       g.visible = false; w.add(g); return { n, g, trail };
     });
   }
@@ -369,9 +372,16 @@ export class Game {
     this.rings = []; const rg = white(new THREE.RingGeometry(.86, 1, HD ? 48 : 20).rotateX(-Math.PI / 2)); for (let i = 0; i < 6; i++) { const m = mat({ add: true, lit: 0 }), c = mesh(rg, m); c.visible = false; s.add(c); this.rings.push({ c, m }); }
     // mascot: a gym-ready boombox leading the way, mirrored so its feet match the player's lanes
     const B = this.boom = new THREE.Group(), body = this.boomBody = new THREE.Group(), k = new Kit();
-    const rk = this.song.mascot === 'rocker', rv = this.song.mascot === 'raven', tv = this.song.mascot === 'telly', by = (a, b, c) => rk ? a : rv ? b : c; if (!rk && !rv && !tv) k.box(3.5, 2.1, 1, 0, 0, 0, '#ffd21a').box(3.6, .16, 1.06, 0, -.98, 0, '#ff7a1a').box(3.62, .34, 1.12, 0, .86, 0, '#ff2f9e').box(3.64, .1, 1.14, 0, .86, 0, '#ffffff')
+    const rk = this.song.mascot === 'rocker', rv = this.song.mascot === 'raven', tv = this.song.mascot === 'telly', dv = this.song.mascot === 'diver', by = (a, b, c) => rk ? a : rv ? b : c; if (!rk && !rv && !tv && !dv) k.box(3.5, 2.1, 1, 0, 0, 0, '#ffd21a').box(3.6, .16, 1.06, 0, -.98, 0, '#ff7a1a').box(3.62, .34, 1.12, 0, .86, 0, '#ff2f9e').box(3.64, .1, 1.14, 0, .86, 0, '#ffffff')
       .box(.16, .6, .2, -1.2, 1.35, 0, '#ffffff').box(.16, .6, .2, 1.2, 1.35, 0, '#ffffff').box(2.56, .18, .22, 0, 1.68, 0, '#ffffff').box(.06, 1.3, .06, 1.62, 1.7, -.2, '#e0e0ff', [0, 0, -.35]).ball(.16, 0, 1.86, 2.3, -.2, '#ff2f9e')
       .box(1.5, .62, .1, 0, -.5, .52, '#2a0a66').box(.2, .2, .14, -.6, -.34, .55, '#ffffff').box(.24, .2, .14, -.38, -.52, .55, '#38ffc4').box(.56, .2, .14, 0, -.64, .55, '#ffee1a').box(.24, .2, .14, .38, -.52, .55, '#ff4fe0').box(.2, .2, .14, .6, -.34, .55, '#ffffff');
+    if (dv) { // brass diving helmet with portholes, a teal fin crest and a shell horn for the lead
+      k.ball(1.75, 4, 0, .1, -.55, '#d98c22', [1.18, .98, .6], { grad: .5 }).cyl(1.45, 1.75, .42, 18, 0, -1.42, -.35, '#ffc83a').cyl(1.8, 1.8, .16, 18, 0, -1.66, -.35, '#8a4a10');
+      for (const x of [-1, 1]) { k.torus(.82, .15, 8, 28, x * .98, .12, .47, '#ffd86a'); for (let j = 0; j < 8; j++) k.ball(.08, 1, x * .98 + .84 * Math.cos(j * TAU / 8 + .3), .12 + .84 * Math.sin(j * TAU / 8 + .3), .62, '#8a4a10', [1, 1, 1], { grad: 0 }); k.cyl(.42, .5, .35, 14, x * 2.05, .1, -.5, '#ffc83a', [0, 0, Math.PI / 2]); }
+      for (let j = 0; j < 7; j++) { const a = (j - 3) * .27; k.add(new THREE.ConeGeometry(.24, 1.5 - .14 * Math.abs(j - 3), 4), j % 2 ? '#00ffd0' : '#00b8c8', Kit.m(1.55 * Math.sin(a), .25 + 1.95 * Math.cos(a), -.5, 0, 0, -a, 1, 1, .4)); } for (let j = 0; j < 7; j++) k.ball(.1, 1, -1.35 + j * .45, -1.42, 1.12 - .07 * (j - 3) ** 2, '#8a4a10', [1, 1, 1], { grad: 0 });
+      const D = [.62, -.42, .66]; for (let j = 0; j < 7; j++) k.ball(.13 + j * .062, 2, .06 + D[0] * j * .2, -.72 + D[1] * j * .2, .62 + D[2] * j * .2, j % 2 ? '#ff9a7a' : '#ffd8c0'); k.cyl(.62, .40, .30, 18, .06 + D[0] * 1.42, -.72 + D[1] * 1.42, .62 + D[2] * 1.42, '#ffe8d8', [.75, 0, -.72]).cyl(.48, .48, .31, 18, .06 + D[0] * 1.44, -.72 + D[1] * 1.44, .62 + D[2] * 1.44, '#d83a5a', [.75, 0, -.72], { grad: 0 });
+      this.hornRings = [0, 1, 2, 3].map(j => { const m = mat({ tint: j % 2 ? '#00ffd0' : '#ffd24a', lit: 0, add: true, alpha: .9 }), q = mesh(white(new THREE.TorusGeometry(.5, .07, 6, 30)), m); q.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(...D).normalize()); q.visible = false; body.add(q); return { q, m, D }; });
+    }
     if (tv) { // old television: test-pattern stripes, rabbit ears, dials and a small heart lamp
       k.box(3.9, 2.7, 1.1, 0, .1, -.05, '#3b2a8c').box(3.98, .16, 1.16, 0, -1.2, -.05, '#ff2fb4').box(3.98, .16, 1.16, 0, 1.42, -.05, '#18f0ff').box(3.0, 1.9, .7, 0, .1, -.75, '#241a5c').box(3.5, 2.2, .1, 0, .1, .48, '#0b0820', [0, 0, 0], { grad: 0 });
       ['#ffffff', '#ffe22e', '#19ebff', '#2eff80', '#ff2ab8', '#ff333d', '#3d4dff'].forEach((c, i) => k.box(.46, .34, .06, -1.38 + i * .46, -.78, .54, c, [0, 0, 0], { grad: 0 }));
@@ -409,7 +419,7 @@ export class Game {
     this.arms = [-1, 1].map(x => { const a = mesh(new Kit().cyl(.16, .16, 1.3, 6, x * .6, 0, 0, by('#2a2026', '#241a3e', '#ff7a1a'), [0, 0, Math.PI / 2]).cyl(.22, .22, .24, 6, x * 1.02, 0, 0, '#ffffff', [0, 0, Math.PI / 2]).ball(.32, 0, x * 1.38, 0, 0, '#ffffff').geo()); a.position.set(x * 1.7, .05, 0); body.add(a); return a; });
     this.legs = [-1, 1].map(x => { const leg = mesh(new Kit().cyl(.17, .17, 1.2, 6, 0, -.55, 0, by('#2c3a58', '#241a3e', '#ff7a1a')).geo()), sh = mesh(sneakerGeo(...shoe(x), -x)); sh.rotation.y = Math.PI; sh.position.set(0, -1.75, .25); sh.scale.setScalar(.78); const g = group(leg, sh); g.position.set(x * .85, -1, 0); B.add(g); return g; });
     B.add(body); s.add(B);
-    this.disc = mesh(new Kit().cyl(2.6, 2.0, .4, 10, 0, 0, 0, '#ffffff', [0, 0, 0], { facet: rk ? ['#4a4048', '#5c5058', '#3a3038', '#6a5c60'] : rv ? ['#2a2050', '#3a2c6a', '#1e1640', '#4a3a80'] : ['#ff2f9e', '#19e3ff', '#ffee1a', '#7a1aff', '#ffffff'] }).geo()); s.add(this.disc);
+    this.disc = mesh(new Kit().cyl(2.6, 2.0, .4, 10, 0, 0, 0, '#ffffff', [0, 0, 0], { facet: dv ? ['#ffc83a', '#0a6a78', '#00ffd0', '#12384a', '#ffe8a0'] : rk ? ['#4a4048', '#5c5058', '#3a3038', '#6a5c60'] : rv ? ['#2a2050', '#3a2c6a', '#1e1640', '#4a3a80'] : ['#ff2f9e', '#19e3ff', '#ffee1a', '#7a1aff', '#ffffff'] }).geo()); s.add(this.disc);
   }
 
   hdExtras() {
@@ -440,17 +450,21 @@ export class Game {
     if (S.dark && this.hd) { const q = this.post.uniforms; q.uDark.value = 1; q.uB.value = beat; q.uRain.value = lerp(T.rain || 0, NT.rain || 0, blend); q.uHush.value = (S.stops || []).reduce((m, z) => Math.max(m, clamp((beat - z.beat) / .4) * clamp((z.beat + z.len - beat) / .12)), 0); }
     // camera: rolls side to side on the half-time beat, tiny punch on the pulse
     const roll = Math.sin(beat * Math.PI / 2) * .022 * (0.5 + swayAmt); this.cam.position.set(Math.sin(beat * Math.PI / 4) * .12 * swayAmt, 5.35 - .05 * p, 6.1 - .12 * p); this.cam.up.set(Math.sin(roll), Math.cos(roll), 0); this.cam.lookAt(0, .55, -5.0);
+    if (S.hard) { // hard techno: punch, shake and tilt on every kick, glitch on each new stage
+      const kk = beat >= S.hard.from && beat < S.hard.to ? kick(beat) : 0, n = Math.floor(beat), q = this.post.uniforms; let gl = 0; S.sections.forEach((s, i) => { const d = beat - s.bar * 4; if (i && d > -.25 && d < .75) gl = Math.max(gl, (d < 0 ? .5 : 1 - d / .75) * (s.bar * 4 === S.hard.from ? 1.6 : 1)); });
+      this.cam.position.x += (rnd(n) - .5) * .20 * kk; this.cam.position.y -= .16 * kk; this.cam.position.z -= .40 * kk; const r2 = roll + (n % 2 ? 1 : -1) * .016 * kk; this.cam.up.set(Math.sin(r2), Math.cos(r2), 0); this.cam.lookAt(0, .55, -5.0); q.uHard.value = 1; q.uKick.value = kk; q.uGl.value = gl;
+    }
     // world scroll
     this.world.position.z = beat * UPB; for (const o of this.items) { const d = o.beat - beat; o.obj.visible = d > -2.2 - o.ext && d < AHEAD; if (o.obj.visible && o.anim) o.anim(beat); }
     for (const k in this.railM) this.railM[k].r.forEach((m, i) => m.uniforms.uGlow.value = .22 * ((Math.floor(beat) + i) % 2 ? 0 : 1 - (((beat % 1) + 1) % 1)));
     for (const { n, g, trail } of this.tiles) {
       const d = n.beat - beat; g.visible = d > (n.len ? -n.len : 0) && d < AHEAD; const held = n.len && d <= 0;
       if (g.visible) { g.position.z = -(held ? beat : n.beat) * UPB; const bob = .07 * pulse(beat); g.position.y = held ? -.12 : bob * clamp(d); const intro = clamp((AHEAD - d) / 1.2); g.scale.set(intro, 1, intro); }
-      if (trail) { const a = Math.max(n.beat, beat), e = n.beat + n.len; trail.visible = beat < e && d < AHEAD - n.len; if (trail.visible) { trail.position.z = -a * UPB; trail.scale.z = Math.max(.01, (e - a) * UPB); } }
+      if (trail) { const a = Math.max(n.beat, beat), e = n.beat + n.len; trail.visible = beat < e && d < AHEAD - n.len; if (trail.visible && trail.userData.wavy) for (const o of trail.children) { const P = o.geometry.attributes.position, N = P.count / 2, W2 = o.userData.w / 2; for (let j = 0; j < N; j++) { const zb = e - (e - a) * j / (N - 1), x = S.wavy.amp * clamp((zb - n.beat) / .35) * Math.sin((zb - n.beat) * TAU * S.wavy.perBeat); P.setXYZ(j * 2, x - W2, 0, -zb * UPB); P.setXYZ(j * 2 + 1, x + W2, 0, -zb * UPB); } P.needsUpdate = true; } else if (trail.visible) { trail.position.z = -a * UPB; trail.scale.z = Math.max(.01, (e - a) * UPB); } }
     }
     this.actors(beat, t, T, swayAmt);
     // section change flash (6 times in the whole video, never strobing)
-    let fl = 0; S.sections.forEach((s, i) => { const d = beat - s.bar * 4; if (i && d >= 0 && d < 1.2) fl = (S.dark ? .30 : .55) * (1 - d / 1.2) ** 2; }); this.post.uniforms.uFlash.value = fl;
+    let fl = 0; S.sections.forEach((s, i) => { const d = beat - s.bar * 4; if (i && d >= 0 && d < 1.2) fl = (s.flash ?? (S.dark ? .30 : .55)) * (1 - d / 1.2) ** 2; }); this.post.uniforms.uFlash.value = fl;
     const r = this.r, pass = (sc, to) => { r.setRenderTarget(to); r.render(sc, this.cam); };
     if (this.hd) {
       this.post.uniforms.uP.value = p; pass(this.skyS, this.skyRT); r.setRenderTarget(this.rt); r.clear(); r.render(this.copyS, this.cam); r.clearDepth(); r.render(this.scene, this.cam);
@@ -488,6 +502,7 @@ export class Game {
     this.boomBody.rotation.z = -s2 * .1; const pp = pulse(beat); this.boomBody.scale.set(1 + .05 * pp, 1 - .06 * pp, 1); this.eyes.forEach(e => e.scale.set(1 + .2 * pp, 1 + .2 * pp, 1));
     this.arms.forEach((a, i) => { a.rotation.z = (i ? 1 : -1) * (.35 + .75 * Math.sin(beat * Math.PI / 2 + (i ? 0 : Math.PI)) + win * .8); });
     if (S0.wide) { const op = S0.wide.reduce((m, [a, b]) => Math.max(m, clamp((beat - a) / 2) * clamp((b - beat) / 2)), 0); this.arms.forEach((a, i) => { a.rotation.z = (i ? 1 : -1) * lerp(-.55 + .22 * s2 * (i ? 1 : -1), .42 + .10 * pp, Math.max(op, ease(win))); }); }
+    if (this.hornRings) { const n = held[0], op = n ? clamp((beat - n.beat) / .15) * clamp((n.beat + n.len - beat) / .2) : 0; this.hornRings.forEach(({ q, m, D }, j) => { const k = ((beat / 1.2 + j / 4) % 1 + 1) % 1; q.visible = op > .02; q.position.set(.95 + D[0] * 3.2 * k, -1.3 + D[1] * 3.2 * k, 1.6 + D[2] * 3.2 * k); q.scale.setScalar(.7 + 2.4 * k); m.uniforms.uAlpha.value = .9 * op * (1 - k); }); this.boomBody.rotation.z += op * .05 * Math.sin(beat * TAU * 2); }
     this.legs.forEach((g, i) => { const { y } = this.footY(i ? 1 : -1, beat); g.position.y = -1 + (y - .3) * .75; g.rotation.x = -(y - .3) * .5; });
   }
 
@@ -515,6 +530,8 @@ export class Game {
       if (cb < CB + 4) for (const l of [-1, 1]) { const on = Math.floor(((cb % 2) + 2) % 2) === (l < 0 ? 0 : 1), X = 108 + l * 50, by = 192 + (on ? 3 : 0); text(x, l < 0 ? 'LEFT' : 'RIGHT', X, by, 2, { top: '#ffffff', bottom: on ? '#ffee1a' : U.foot[l < 0 ? 0 : 1], outline: dark, bold: true }); text(x, 'FOOT', X, by + 17, 2, { top: '#ffffff', bottom: on ? '#ffee1a' : U.foot[l < 0 ? 0 : 1], outline: dark, bold: true }); }
       if (cb >= CB && cb < CB + 4.8) { const n = Math.floor(cb) - CB, f = cb - Math.floor(cb), w = ['3', '2', '1', 'GO!', 'GO!'][n]; if (w) text(x, w, 108, 172, 5, { top: '#ffffff', bottom: U.count[0], outline: dark, shadow: U.count[1], bold: true, zoom: 1 + .5 * (1 - ease(f / .35)) * (n < 4 ? 1 : 0) }); }
     }
+    // hints and call-outs
+    for (const z of S.tips || []) { const d = beat - z.beat; if (d >= 0 && d < z.len) text(x, z.text, z.x ?? 108, z.y ?? 172, z.size ?? 2, { top: '#ffffff', bottom: z.color || U.count[0], outline: dark, shadow: z.size > 3 ? U.count[1] : undefined, bold: true, zoom: 1 + .6 * (1 - ease(d / .5)), alpha: z.len - d < .4 ? .5 : 1 }); }
     // results
     for (const z of S.stops || []) { const d = beat - z.beat; if (d >= 0 && d < z.len) text(x, z.text, 108, 150, 3, { top: '#ffffff', bottom: U.sway[0], outline: dark, shadow: U.sway[1], bold: true, zoom: 1 + .5 * (1 - ease(d / .8)) }); }
     if (beat > end + 1) { const k = ease((beat - end - 1) / CS), Y = lerp(-90, 77, k), n = this.states.length; text(x, 'STAGE CLEAR!', 104, Y - 24, 2, { top: '#ffffff', bottom: U.count[0], outline: dark, shadow: U.sole[1] }); text(x, 'S', 60, Y + 14, 6, { top: '#ffffff', bottom: '#ffd21a', outline: dark, shadow: '#ff7a1a', bold: true }); text(x, 'FULL COMBO', 134, Y + 2, 1, { top: '#ffffff', bottom: U.full[0], outline: dark, bold: true }); text(x, n + '/' + n, 134, Y + 16, 2, { top: '#ffffff', bottom: U.full[1], outline: dark }); text(x, String(st.score), 134, Y + 32, 1, { top: '#ffee5a', outline: dark, bold: true });
