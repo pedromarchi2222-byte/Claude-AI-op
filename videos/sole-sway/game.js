@@ -7,6 +7,7 @@ import { THEMES2, ROUND2, SKY2, makeProps2 } from './stages2.js';
 import { THEMES3, ROUND3, SKY3, makeProps3, tile3, ground3 } from './stages3.js';
 import { THEMES4, ROUND4, SKY4, makeProps4, tile4, ground4 } from './stages4.js';
 import { THEMES5, ROUND5, SKY5, makeProps5, tile5, ground5 } from './stages5.js';
+import { THEMES6, ROUND6, SKY6, makeProps6, tile6, ground6 } from './stages6.js';
 
 THREE.ColorManagement.enabled = false;
 export const W = 216, H = 384;             // low-res frame, upscaled x5 to 1080x1920
@@ -29,9 +30,9 @@ export const THEMES = {
   disco:  { sky: 4, fog: '#ff2f9a', L: '#ff2f6e', R: '#19e3ff', rail: ['#ffee1a', '#19e3ff'], floor: ['#2c0a78', '#5a14c0'], ground: ['#ff2fb0', '#7a1aff'], sway: 1.25 },
   candy:  { sky: 5, fog: '#ff5ac8', L: '#ff6a2a', R: '#22ff9a', rail: ['#ffffff', '#ff2f9e'], floor: ['#5a12a8', '#8a1ad0'], ground: ['#12c8ff', '#ff4fc0'], sway: 1.45 },
   city:   { sky: 6, fog: '#4a22e0', L: '#ff4fe0', R: '#38ffc4', rail: ['#38ffc4', '#ff4fe0'], floor: ['#140a5a', '#281490'], ground: ['#1c0f78', '#3018a8'], sway: .6 },
-  ...THEMES2, ...THEMES3, ...THEMES4, ...THEMES5,
+  ...THEMES2, ...THEMES3, ...THEMES4, ...THEMES5, ...THEMES6,
 };
-const ROUND = new Set(['pump', 'city', ...ROUND2, ...ROUND3, ...ROUND4, ...ROUND5]);
+const ROUND = new Set(['pump', 'city', ...ROUND2, ...ROUND3, ...ROUND4, ...ROUND5, ...ROUND6]);
 
 // ---------------------------------------------------------------- chart
 export function buildNotes(song) {
@@ -130,7 +131,7 @@ function tileTex(theme, lane) {
     if (theme === 'disco') { for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { const r = rnd(i * 9 + j * 31 + lane); x.fillStyle = r > .75 ? '#ffffff' : r > .45 ? l : r > .2 ? c : d; x.fillRect(i * 8, j * 8, 7, 7); } }
     if (theme === 'candy') { for (let i = -64; i < 64; i += 16) { x.fillStyle = (i / 16) % 2 ? '#ffffff' : l; for (let y = 0; y < 64; y++) x.fillRect(i + y, y, 8, 1); } }
     if (theme === 'city') { x.fillStyle = d; for (let a = 0; a < 16; a += 2) { x.beginPath(); x.moveTo(32, 32); x.arc(32, 32, 32, a * TAU / 16, (a + 1) * TAU / 16); x.fill(); } }
-    tile3(x, theme, { c, d, l, lane, rnd, TAU }); tile4(x, theme, { c, d, l, lane, rnd, TAU }); tile5(x, theme, { c, d, l, lane, rnd, TAU });
+    tile3(x, theme, { c, d, l, lane, rnd, TAU }); tile4(x, theme, { c, d, l, lane, rnd, TAU }); tile5(x, theme, { c, d, l, lane, rnd, TAU }); tile6(x, theme, { c, d, l, lane, rnd, TAU });
     if (theme === 'kitty') { x.fillStyle = l; for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) { x.beginPath(); x.arc(i * 16 + (j % 2) * 8, j * 16, 4.5, 0, TAU); x.fill(); } }
     if (theme === 'silver') { for (let y = 0; y < 64; y++) { x.fillStyle = mix(c, '#ffffff', .5 + .5 * Math.sin(y / 64 * TAU * 2.2)); x.fillRect(0, y, 64, 1); } }
     if (theme === 'mic') { for (let q = 30; q > 3; q -= 3) { x.fillStyle = q % 2 ? c : d; x.beginPath(); x.arc(32, 32, q, 0, TAU); x.fill(); } }
@@ -158,7 +159,7 @@ function groundTex(theme) {
   const T = THEMES[theme], [a, b] = T.ground;
   return tex(x => {
     x.fillStyle = a; x.fillRect(0, 0, 64, 64); x.fillStyle = b;
-    if (ground3(x, theme, { a, b, rnd }) || ground4(x, theme, { a, b, rnd }) || ground5(x, theme, { a, b, rnd })) return;
+    if (ground3(x, theme, { a, b, rnd }) || ground4(x, theme, { a, b, rnd }) || ground5(x, theme, { a, b, rnd }) || ground6(x, theme, { a, b, rnd })) return;
     if (theme === 'beach') { for (let y = 0; y < 64; y++) for (let i = 0; i < 64; i++) if ((y + Math.round(3 * Math.sin(i / 64 * TAU * 2))) % 16 < 3) { x.fillStyle = '#d8ffff'; x.fillRect(i, y, 1, 1); } else if ((y + Math.round(3 * Math.sin(i / 64 * TAU * 2 + 1))) % 16 < 8) { x.fillStyle = b; x.fillRect(i, y, 1, 1); } }
     else if (theme === 'disco') { const p = ['#ff2fb0', '#7a1aff', '#19c8ff', '#ffdf1a', '#ff5a2a', '#2aff9a']; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { x.fillStyle = p[Math.floor(rnd(i * 7 + j * 13) * 6)]; x.fillRect(i * 16, j * 16, 15, 15); } }
     else if (theme === 'candy') { for (let y = 0; y < 64; y++) for (let i = 0; i < 64; i++) if ((i + y) % 32 < 16) x.fillRect(i, y, 1, 1); }
@@ -258,7 +259,7 @@ const PROPS = {
     return { obj: group(m, cap), anim: t => { const k = h * (.82 + .24 * Math.abs(Math.sin(t * Math.PI / 2 + i * 1.7)) + .1 * pulse(t)); m.scale.y = k; cap.position.y = k - 1.1; } };
   },
 };
-let K2 = null; const props = k => PROPS[k] || (K2 ||= (T => ({ ...makeProps2(T), ...makeProps3(T), ...makeProps4(T), ...makeProps5(T) }))({ THREE, Kit, mesh, group, once, mat, tex, white, pulse, stomp, rnd, sneakerGeo, heartGeo, starGeo, disco: PROPS.disco, TAU }))[k];
+let K2 = null; const props = k => PROPS[k] || (K2 ||= (T => ({ ...makeProps2(T), ...makeProps3(T), ...makeProps4(T), ...makeProps5(T), ...makeProps6(T) }))({ THREE, Kit, mesh, group, once, mat, tex, white, pulse, stomp, rnd, sneakerGeo, heartGeo, starGeo, disco: PROPS.disco, TAU }))[k];
 const pulse = b => Math.pow(1 - (((b % 2) + 2) % 2) / 2, 3);                     // half-time pulse (1.3 Hz)
 const stomp = (b, p) => { const k = (((b / p) % 1) + 1) % 1; return 4 * k * (1 - k); }; // hop arc
 
@@ -269,8 +270,8 @@ vec3 hue(float h){ return clamp(abs(mod(h*6.+vec3(0.,4.,2.),6.)-3.)-1.,0.,1.); }
 vec3 vivid(float h){ vec3 c=hue(h); return mix(vec3(dot(c,vec3(.33))),c,1.)*.92+.08*c.gbr; }
 vec3 band(float v,vec3 a,vec3 b,vec3 c,vec3 d){ v=fract(v)*4.; return v<1.?a:v<2.?b:v<3.?c:d; }
 float h21(vec2 p){ return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5); }
-${SKY2}${SKY3}${SKY4}${SKY5}vec3 sky(float m,vec2 uv){
-  vec2 p=(uv-vec2(.5+uSx*.10,.63))*vec2(uR.x/uR.y,1.); float r=length(p),a=atan(p.y,p.x)/TAU; vec3 c; if(m>27.5) return sky5(m,uv,p,r,a); if(m>20.5) return sky4(m,uv,p,r,a); if(m>13.5) return sky3(m,uv,p,r,a); if(m>6.5) return sky2(m,uv,p,r,a);
+${SKY2}${SKY3}${SKY4}${SKY5}${SKY6}vec3 sky(float m,vec2 uv){
+  vec2 p=(uv-vec2(.5+uSx*.10,.63))*vec2(uR.x/uR.y,1.); float r=length(p),a=atan(p.y,p.x)/TAU; vec3 c; if(m>35.5) return sky6(m,uv,p,r,a); if(m>27.5) return sky5(m,uv,p,r,a); if(m>20.5) return sky4(m,uv,p,r,a); if(m>13.5) return sky3(m,uv,p,r,a); if(m>6.5) return sky2(m,uv,p,r,a);
   if(m<.5){ c=band(log(r+.03)*1.1-uB*.125+a*2.,vec3(.20,.0,.52),vec3(1.,.10,.66),vec3(.48,.06,1.),vec3(.0,.86,1.)); c=mix(c,vec3(.48,.06,.77),smoothstep(.12,.0,r)); }
   else if(m<1.5){ float y=uv.y; c=mix(vec3(1.,.42,.30),mix(vec3(1.,.16,.55),vec3(.40,.05,.85),smoothstep(.78,1.02,y)),smoothstep(.6,.80,y)); c=floor(c*7.+.5)/7.;
     float s=fract(a*7.+uB*.02); if(s<.5) c=mix(c,vec3(1.,.62,.15),.38*smoothstep(.75,.2,r));
@@ -368,9 +369,15 @@ export class Game {
     this.rings = []; const rg = white(new THREE.RingGeometry(.86, 1, HD ? 48 : 20).rotateX(-Math.PI / 2)); for (let i = 0; i < 6; i++) { const m = mat({ add: true, lit: 0 }), c = mesh(rg, m); c.visible = false; s.add(c); this.rings.push({ c, m }); }
     // mascot: a gym-ready boombox leading the way, mirrored so its feet match the player's lanes
     const B = this.boom = new THREE.Group(), body = this.boomBody = new THREE.Group(), k = new Kit();
-    const rk = this.song.mascot === 'rocker', rv = this.song.mascot === 'raven', by = (a, b, c) => rk ? a : rv ? b : c; if (!rk && !rv) k.box(3.5, 2.1, 1, 0, 0, 0, '#ffd21a').box(3.6, .16, 1.06, 0, -.98, 0, '#ff7a1a').box(3.62, .34, 1.12, 0, .86, 0, '#ff2f9e').box(3.64, .1, 1.14, 0, .86, 0, '#ffffff')
+    const rk = this.song.mascot === 'rocker', rv = this.song.mascot === 'raven', tv = this.song.mascot === 'telly', by = (a, b, c) => rk ? a : rv ? b : c; if (!rk && !rv && !tv) k.box(3.5, 2.1, 1, 0, 0, 0, '#ffd21a').box(3.6, .16, 1.06, 0, -.98, 0, '#ff7a1a').box(3.62, .34, 1.12, 0, .86, 0, '#ff2f9e').box(3.64, .1, 1.14, 0, .86, 0, '#ffffff')
       .box(.16, .6, .2, -1.2, 1.35, 0, '#ffffff').box(.16, .6, .2, 1.2, 1.35, 0, '#ffffff').box(2.56, .18, .22, 0, 1.68, 0, '#ffffff').box(.06, 1.3, .06, 1.62, 1.7, -.2, '#e0e0ff', [0, 0, -.35]).ball(.16, 0, 1.86, 2.3, -.2, '#ff2f9e')
       .box(1.5, .62, .1, 0, -.5, .52, '#2a0a66').box(.2, .2, .14, -.6, -.34, .55, '#ffffff').box(.24, .2, .14, -.38, -.52, .55, '#38ffc4').box(.56, .2, .14, 0, -.64, .55, '#ffee1a').box(.24, .2, .14, .38, -.52, .55, '#ff4fe0').box(.2, .2, .14, .6, -.34, .55, '#ffffff');
+    if (tv) { // old television: test-pattern stripes, rabbit ears, dials and a small heart lamp
+      k.box(3.9, 2.7, 1.1, 0, .1, -.05, '#3b2a8c').box(3.98, .16, 1.16, 0, -1.2, -.05, '#ff2fb4').box(3.98, .16, 1.16, 0, 1.42, -.05, '#18f0ff').box(3.0, 1.9, .7, 0, .1, -.75, '#241a5c').box(3.5, 2.2, .1, 0, .1, .48, '#0b0820', [0, 0, 0], { grad: 0 });
+      ['#ffffff', '#ffe22e', '#19ebff', '#2eff80', '#ff2ab8', '#ff333d', '#3d4dff'].forEach((c, i) => k.box(.46, .34, .06, -1.38 + i * .46, -.78, .54, c, [0, 0, 0], { grad: 0 }));
+      for (const x of [-1, 1]) k.cyl(.045, .045, 1.9, 6, x * .62, 2.2, -.1, '#e4e0ff', [0, 0, -x * .5]).ball(.17, 1, x * 1.08, 3.03, -.1, x < 0 ? '#ff2fb4' : '#18f0ff').cyl(.13, .13, .16, 10, x * 1.62, .98, .54, '#ffe22e', [Math.PI / 2, 0, 0], { grad: 0 });
+      k.ball(.3, 1, 0, 1.5, -.1, '#241a5c', [1.6, .8, 1]).add(heartGeo ? heartGeo() : new THREE.BoxGeometry(.3, .3, .1), '#ff2a5a', Kit.m(0, 1.02, .56, 0, 0, 0, .2, .2, .2), { grad: 0 });
+    }
     if (rk) {
       k.box(3.5, 2.1, 1, 0, 0, 0, '#241c22').box(3.6, .14, 1.06, 0, -.98, 0, '#c8964a').box(3.6, .14, 1.06, 0, .98, 0, '#c8964a').box(3.1, .5, .1, 0, -.62, .5, '#4a3c40', [0, 0, 0], { grad: 0 }); for (let i = 0; i < 9; i++) k.box(.05, .5, .12, -1.4 + i * .35, -.62, .51, '#1a1216', [0, 0, 0], { grad: 0 });
       k.box(1.3, .1, .14, 0, -.42, .56, '#e8dcc8', [0, 0, 0], { grad: 0 }).box(.5, .22, .14, 0, -.5, .55, '#8a1c20', [0, 0, 0], { grad: 0 });

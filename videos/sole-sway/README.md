@@ -22,7 +22,7 @@ ffmpeg -i hd.mkv -i track.wav -c:v copy -af volume=-2.2dB -c:a aac -b:a 256k out
 
 New song: copy a file in `songs/` plus its `.track.py` (original arrangement), set `bpm`, `offset` (seconds until the first beat), `duration`,
 `sections` (themes: club, beach, pump, tunnel, disco, candy, city, kitty, silver, mic, sugar, keys, mega, encore,
-barrio, velvet, split, drums, sound, carnival, sunrise, the dark set road, thunder, chapel, cliff, ember, wings, light, and the gothic set piano, frost, gates, rain, clock, beat, eye, roses) and write the chart. Stage names must be unique across all packs: a repeated name silently replaces the older stage.
+barrio, velvet, split, drums, sound, carnival, sunrise, the dark set road, thunder, chapel, cliff, ember, wings, light, the gothic set piano, frost, gates, rain, clock, beat, eye, roses, and the neon set static, laser, xray, quiet, seams, engine, glass, train, flare) and write the chart. Stage names must be unique across all packs: a repeated name silently replaces the older stage.
 Double-time songs (e.g. 202 BPM): `countStep: 2` keeps the count-in and stage banners readable.
 `stops` shows a sign while the band drops out. Chart from the recording, not from the tempo alone: measure the first beat (`offset`)
 and where inside each beat the drums really hit, then place steps only there. `groove` holds those positions when the drums swing
@@ -38,6 +38,7 @@ Every new song is measured before it is charted:
 1. Get the official 30 s excerpts (Apple, Deezer) of each release and line them up; note how far apart the releases start.
 2. Find where the excerpts sit in the song (timed lyrics, bar structure) and measure tempo, first beat and swing from the drum hits.
 3. For parts without an excerpt use whole-track beat data (AcousticBrainz), checked against the measured part.
+   Note timings of community rhythm-game charts also cover the whole song: read only the note files, never their audio, and trust a chart only if its drums match the measured part.
 4. Being on the beat clock is not enough: map which sixteenths of each bar carry the kick, snare and main riff, and put the steps there.
 5. Several masters can share title, cover and length in Instagram. A screen recording with sound of the song playing there from 0:00 settles which one it is, and covers the whole song.
 6. Slide the finished steps from -0.3 s to +0.3 s against the recording: the best fit must be at 0 in every section.
