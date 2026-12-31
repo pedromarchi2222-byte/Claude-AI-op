@@ -13,5 +13,12 @@ ffmpeg -i raw.mkv -i track.wav -vf "scale=1080:1920:flags=neighbor,format=yuv420
   -c:v libx264 -crf 21 -maxrate 8M -bufsize 16M -af volume=-2.6dB -c:a aac -b:a 256k out.mp4
 ```
 
-New song: copy a file in `songs/`, set `bpm`, `offset` (seconds until the first beat), `duration`,
-`sections` (themes: club, beach, pump, tunnel, disco, candy, city) and write the chart.
+HD songs (`hd: true`, e.g. `mi-mi-mi`) render at full 1080x1920 with anti-aliasing, glow and soft shadows, already as H.264:
+
+```bash
+SONG=mi-mi-mi CRF=19 RATE=9M node render.mjs video hd.mkv 4
+ffmpeg -i hd.mkv -i track.wav -c:v copy -af volume=-2.2dB -c:a aac -b:a 256k out.mp4
+```
+
+New song: copy a file in `songs/` plus its `.track.py` (original arrangement), set `bpm`, `offset` (seconds until the first beat), `duration`,
+`sections` (themes: club, beach, pump, tunnel, disco, candy, city, kitty, silver, mic, sugar, keys, mega, encore) and write the chart.
