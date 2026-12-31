@@ -5,6 +5,8 @@ import numpy as np
 from scipy.signal import fftconvolve, butter, sosfilt
 cfg = json.load(open(sys.argv[1])); SR = 48000; SPB = 60 / cfg['bpm']; OFF = cfg['offset']; DUR = cfg['duration']; N = int(DUR * SR)
 rng = np.random.default_rng(7); at = lambda b: OFF + b * SPB; hz = lambda m: 440 * 2 ** ((m - 69) / 12)
+BT = cfg.get('beats')                                   # measured beat times (tempo map), else a fixed tempo
+if BT: at = lambda b: float(np.interp(b, np.arange(len(BT)), BT)) if 0 <= b <= len(BT) - 1 else BT[0] + b * SPB if b < 0 else BT[-1] + (b - len(BT) + 1) * SPB
 bus = {k: np.zeros((N + SR * 4, 2)) for k in ('drum', 'bass', 'mus', 'lead', 'step', 'fx')}
 def put(b, name, sig, g=1., pan=0.):
     i = int(round(at(b) * SR));

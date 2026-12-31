@@ -22,8 +22,19 @@ ffmpeg -i hd.mkv -i track.wav -c:v copy -af volume=-2.2dB -c:a aac -b:a 256k out
 
 New song: copy a file in `songs/` plus its `.track.py` (original arrangement), set `bpm`, `offset` (seconds until the first beat), `duration`,
 `sections` (themes: club, beach, pump, tunnel, disco, candy, city, kitty, silver, mic, sugar, keys, mega, encore,
-barrio, velvet, split, drums, sound, carnival, sunrise) and write the chart.
+barrio, velvet, split, drums, sound, carnival, sunrise, and the dark set road, thunder, chapel, cliff, ember, wings, light) and write the chart.
 Double-time songs (e.g. 202 BPM): `countStep: 2` keeps the count-in and stage banners readable.
 `stops` shows a sign while the band drops out. Chart from the recording, not from the tempo alone: measure the first beat (`offset`)
 and where inside each beat the drums really hit, then place steps only there. `groove` holds those positions when the drums swing
 (four slots per two beats, in beats) instead of falling on an even grid.
+Songs without a fixed tempo: `beats` lists the measured time of every beat and replaces `bpm`/`offset` for all timing (`one-last-breath`).
+`dark: true` turns on the dark grading, rain and `ui` colours.
+
+Every new song is measured before it is charted:
+
+1. Get the official 30 s excerpts (Apple, Deezer) of each release and line them up; note how far apart the releases start.
+2. Find where the excerpts sit in the song (timed lyrics, bar structure) and measure tempo, first beat and swing from the drum hits.
+3. For parts without an excerpt use whole-track beat data (AcousticBrainz), checked against the measured part.
+4. Place steps only on real hits, then check each step, and the finished video, against the recording.
+
+Excerpts are for measuring only: they are never committed or put in a video.
