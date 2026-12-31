@@ -485,6 +485,7 @@ export class Game {
       if (cb >= CB && cb < CB + 4.8) { const n = Math.floor(cb) - CB, f = cb - Math.floor(cb), w = ['3', '2', '1', 'GO!', 'GO!'][n]; if (w) text(x, w, 108, 172, 5, { top: '#ffffff', bottom: '#ffee1a', outline: dark, shadow: '#ff7a1a', bold: true, zoom: 1 + .5 * (1 - ease(f / .35)) * (n < 4 ? 1 : 0) }); }
     }
     // results
+    for (const z of S.stops || []) { const d = beat - z.beat; if (d >= 0 && d < z.len) text(x, z.text, 108, 150, 3, { top: '#ffffff', bottom: '#22e0ff', outline: dark, shadow: '#0a8aff', bold: true, zoom: 1 + .5 * (1 - ease(d / .8)) }); }
     if (beat > end + 1) { const k = ease((beat - end - 1) / CS), Y = lerp(-90, 77, k), n = this.states.length; text(x, 'STAGE CLEAR!', 104, Y - 24, 2, { top: '#ffffff', bottom: '#ffee1a', outline: dark, shadow: '#ff1f8a' }); text(x, 'S', 60, Y + 14, 6, { top: '#ffffff', bottom: '#ffd21a', outline: dark, shadow: '#ff7a1a', bold: true }); text(x, 'FULL COMBO', 134, Y + 2, 1, { top: '#ffffff', bottom: '#38ffc4', outline: dark, bold: true }); text(x, n + '/' + n, 134, Y + 16, 2, { top: '#ffffff', bottom: '#ff6ac8', outline: dark }); text(x, String(st.score), 134, Y + 32, 1, { top: '#ffee5a', outline: dark, bold: true });
       if (beat > end + 3.2 * CS) text(x, 'AGAIN?', 106, 124 + 2 * Math.sin(cb * Math.PI), 2, { top: '#ffffff', bottom: '#22e0ff', outline: dark, shadow: '#0a8aff', bold: true }); }
   }
