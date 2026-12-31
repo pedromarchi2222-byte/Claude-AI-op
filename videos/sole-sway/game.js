@@ -453,7 +453,7 @@ export class Game {
     for (const n of held) { const col = C(n.lane < 0 ? T.L : T.R); for (let j = 0; j < 8 && ci < this.cubes.length; j++, ci++) { const { c, m } = this.cubes[ci], k = (t * 2.6 + j / 8) % 1, s = j * 7 + Math.floor(t * 2.6 + j / 8) * 13; c.visible = true; c.position.set(n.lane * LX + (rnd(s) - .5) * 2.4 * k, .3 + 2.4 * k, (rnd(s + 1) - .5) * 2 * k); c.rotation.set(k * 6, k * 5, 0); c.scale.setScalar(1.2 * (1 - k)); m.uniforms.uTint.value.copy(j % 2 ? col : C('#ffffff')); } }
     for (; ci < this.cubes.length; ci++) this.cubes[ci].c.visible = false; for (; ri < this.rings.length; ri++) this.rings[ri].c.visible = false;
     // mascot
-    const B = this.boom, z = -25, s2 = Math.sin(beat * Math.PI / 2), big = 1 + .16 * clamp(swayAmt - .7), win = clamp((beat - this.song.endBeat - .6) / 1.8), wz = ease(win) * 18.7, wy = ease(win) * 3.05 - 5 * win * (1 - win);
+    const B = this.boom, z = -25, s2 = Math.sin(beat * Math.PI / 2), big = 1 + .16 * clamp(swayAmt - .7), win = clamp((beat - this.song.endBeat - .6) / (1.8 * (this.song.countStep ?? 1))), wz = ease(win) * 18.7, wy = ease(win) * 3.05 - 5 * win * (1 - win);
     const hop = Math.abs(Math.cos(beat * Math.PI / 2)) * .35 + win * Math.abs(Math.sin(beat * Math.PI / 2)) * .5; B.position.set(s2 * (.5 + swayAmt * .9), 4.55 + hop - wy, z + wz); B.scale.setScalar(.98 * big * (1 - .4 * ease(win))); B.rotation.z = -s2 * .13; this.disc.position.set(s2 * (.5 + swayAmt * .9), 1.75, z); this.disc.rotation.y = beat * .6; this.disc.scale.setScalar(big);
     this.boomBody.rotation.z = -s2 * .1; const pp = pulse(beat); this.boomBody.scale.set(1 + .05 * pp, 1 - .06 * pp, 1); this.eyes.forEach(e => e.scale.set(1 + .2 * pp, 1 + .2 * pp, 1));
     this.arms.forEach((a, i) => { a.rotation.z = (i ? 1 : -1) * (.35 + .75 * Math.sin(beat * Math.PI / 2 + (i ? 0 : Math.PI)) + win * .8); });
@@ -464,7 +464,7 @@ export class Game {
     const S = this.song, sec = S.sections[si]; let st = null; for (const s of this.states) { if (s.beat <= beat) st = s; else break; } st = st || { combo: 0, mult: 1, score: 0, beat: -9 };
     const age = (beat - st.beat) * this.spb, end = S.endBeat, dark = '#1a0038', end1 = beat > end + 1; // score leaves as the results card drops in
     // score bar
-    const CB = S.countBeat ?? 4, lead = beat < CB + 3.6;
+    const CB = S.countBeat ?? 4, CS = S.countStep ?? 1, cb = beat / CS, lead = cb < CB + 3.6;
     if (!lead && !end1) {
       const prevScore = (this.states[st.combo - 2] || { score: 0 }).score, sc = Math.round(lerp(prevScore, st.score, clamp(age / .15)));
       x.fillStyle = dark; x.fillRect(12, 46, 104, 17); x.fillStyle = T.L; x.fillRect(12, 46, 104, 1); x.fillRect(12, 62, 104, 1); text(x, String(sc).padStart(6, '0'), 14, 55, 2, { align: 'left', top: '#ffffff', bottom: '#ffee5a', outline: null });
@@ -476,16 +476,16 @@ export class Game {
       if (age < .42) { const w = st.combo % 25 === 0 && st.combo ? (st.combo + ' COMBO!') : 'PERFECT!', a = age / .42; const k = st.combo % 25 === 0; text(x, w, 108, 140 - 4 * ease(a), k ? 2 : 1, { top: '#ffffff', bottom: k ? '#ffee1a' : T.R, outline: dark, bold: true, zoom: 1 + .3 * clamp(1 - age / .1), alpha: a > .75 ? .5 : 1 }); }
     }
     // stage banner slides side to side
-    const into = beat - sec.bar * 4; if (si > 0 && into < 5) { const k = into < .7 ? 1 - ease(into / .7) : into > 4.2 ? -Math.pow((into - 4.2) / .8, 2) : 0, dir = si % 2 ? 1 : -1, X = 104 + dir * k * 240; const bh = Math.round(17 * clamp(1.6 * (1 - Math.abs(k)))); x.fillStyle = dark; x.fillRect(0, 114 - bh, W, bh * 2); x.fillStyle = T.L; x.fillRect(0, 113 - bh, W, 2); x.fillStyle = T.R; x.fillRect(0, 113 + bh, W, 2); if (bh > 15) text(x, 'STAGE ' + (si + 1), 208 - X, 105, 1, { top: '#ffffff', outline: null, bold: true }); if (bh > 15) text(x, sec.name, X, 119, 2, { top: '#ffffff', bottom: T.R, outline: null }); }
+    const into = (beat - sec.bar * 4) / CS; if (si > 0 && into < 5) { const k = into < .7 ? 1 - ease(into / .7) : into > 4.2 ? -Math.pow((into - 4.2) / .8, 2) : 0, dir = si % 2 ? 1 : -1, X = 104 + dir * k * 240; const bh = Math.round(17 * clamp(1.6 * (1 - Math.abs(k)))); x.fillStyle = dark; x.fillRect(0, 114 - bh, W, bh * 2); x.fillStyle = T.L; x.fillRect(0, 113 - bh, W, 2); x.fillStyle = T.R; x.fillRect(0, 113 + bh, W, 2); if (bh > 15) text(x, 'STAGE ' + (si + 1), 208 - X, 105, 1, { top: '#ffffff', outline: null, bold: true }); if (bh > 15) text(x, sec.name, X, 119, 2, { top: '#ffffff', bottom: T.R, outline: null }); }
     // intro: title, lane labels, count-in
-    if (beat < CB + 5) {
-      const out = clamp((beat - CB - 2.6) / 1), sx = Math.sin(beat * Math.PI / 2) * 5, Y = 70 - out * 160;
+    if (cb < CB + 5) {
+      const out = clamp((cb - CB - 2.6) / 1), sx = Math.sin(beat * Math.PI / 2) * 5, Y = 70 - out * 160;
       text(x, 'SOLE', 108 + sx, Y, 7, { top: '#ffffff', bottom: '#ff4fb8', outline: dark, shadow: '#ff1f8a' }); text(x, 'SWAY', 108 - sx, Y + 54, 7, { top: '#ffffff', bottom: '#22e0ff', outline: dark, shadow: '#0a8aff' });
-      if (beat < CB + 4) for (const l of [-1, 1]) { const on = Math.floor(((beat % 2) + 2) % 2) === (l < 0 ? 0 : 1), X = 108 + l * 50, by = 192 + (on ? 3 : 0); text(x, l < 0 ? 'LEFT' : 'RIGHT', X, by, 2, { top: '#ffffff', bottom: on ? '#ffee1a' : (l < 0 ? '#ff7ac8' : '#5ae8ff'), outline: dark, bold: true }); text(x, 'FOOT', X, by + 17, 2, { top: '#ffffff', bottom: on ? '#ffee1a' : (l < 0 ? '#ff7ac8' : '#5ae8ff'), outline: dark, bold: true }); }
-      if (beat >= CB && beat < CB + 4.8) { const n = Math.floor(beat) - CB, f = beat - Math.floor(beat), w = ['3', '2', '1', 'GO!', 'GO!'][n]; if (w) text(x, w, 108, 172, 5, { top: '#ffffff', bottom: '#ffee1a', outline: dark, shadow: '#ff7a1a', bold: true, zoom: 1 + .5 * (1 - ease(f / .35)) * (n < 4 ? 1 : 0) }); }
+      if (cb < CB + 4) for (const l of [-1, 1]) { const on = Math.floor(((cb % 2) + 2) % 2) === (l < 0 ? 0 : 1), X = 108 + l * 50, by = 192 + (on ? 3 : 0); text(x, l < 0 ? 'LEFT' : 'RIGHT', X, by, 2, { top: '#ffffff', bottom: on ? '#ffee1a' : (l < 0 ? '#ff7ac8' : '#5ae8ff'), outline: dark, bold: true }); text(x, 'FOOT', X, by + 17, 2, { top: '#ffffff', bottom: on ? '#ffee1a' : (l < 0 ? '#ff7ac8' : '#5ae8ff'), outline: dark, bold: true }); }
+      if (cb >= CB && cb < CB + 4.8) { const n = Math.floor(cb) - CB, f = cb - Math.floor(cb), w = ['3', '2', '1', 'GO!', 'GO!'][n]; if (w) text(x, w, 108, 172, 5, { top: '#ffffff', bottom: '#ffee1a', outline: dark, shadow: '#ff7a1a', bold: true, zoom: 1 + .5 * (1 - ease(f / .35)) * (n < 4 ? 1 : 0) }); }
     }
     // results
-    if (beat > end + 1) { const k = ease((beat - end - 1) / 1), Y = lerp(-90, 77, k), n = this.states.length; text(x, 'STAGE CLEAR!', 104, Y - 24, 2, { top: '#ffffff', bottom: '#ffee1a', outline: dark, shadow: '#ff1f8a' }); text(x, 'S', 60, Y + 14, 6, { top: '#ffffff', bottom: '#ffd21a', outline: dark, shadow: '#ff7a1a', bold: true }); text(x, 'FULL COMBO', 134, Y + 2, 1, { top: '#ffffff', bottom: '#38ffc4', outline: dark, bold: true }); text(x, n + '/' + n, 134, Y + 16, 2, { top: '#ffffff', bottom: '#ff6ac8', outline: dark }); text(x, String(st.score), 134, Y + 32, 1, { top: '#ffee5a', outline: dark, bold: true });
-      if (beat > end + 3.2) text(x, 'AGAIN?', 106, 124 + 2 * Math.sin(beat * Math.PI), 2, { top: '#ffffff', bottom: '#22e0ff', outline: dark, shadow: '#0a8aff', bold: true }); }
+    if (beat > end + 1) { const k = ease((beat - end - 1) / CS), Y = lerp(-90, 77, k), n = this.states.length; text(x, 'STAGE CLEAR!', 104, Y - 24, 2, { top: '#ffffff', bottom: '#ffee1a', outline: dark, shadow: '#ff1f8a' }); text(x, 'S', 60, Y + 14, 6, { top: '#ffffff', bottom: '#ffd21a', outline: dark, shadow: '#ff7a1a', bold: true }); text(x, 'FULL COMBO', 134, Y + 2, 1, { top: '#ffffff', bottom: '#38ffc4', outline: dark, bold: true }); text(x, n + '/' + n, 134, Y + 16, 2, { top: '#ffffff', bottom: '#ff6ac8', outline: dark }); text(x, String(st.score), 134, Y + 32, 1, { top: '#ffee5a', outline: dark, bold: true });
+      if (beat > end + 3.2 * CS) text(x, 'AGAIN?', 106, 124 + 2 * Math.sin(cb * Math.PI), 2, { top: '#ffffff', bottom: '#22e0ff', outline: dark, shadow: '#0a8aff', bold: true }); }
   }
 }

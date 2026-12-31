@@ -1,9 +1,11 @@
-# Original arrangement, D minor, 101.2 BPM electronic cumbia. Runs inside audio.py. Own melody and chords.
+# Original arrangement, D minor, 202 BPM double-time electronic cumbia. Runs inside audio.py. Own melody and chords.
+# The tune is written on a half-time clock (1 unit = 2 fast beats), so the config's beats are halved here.
+SPB *= 2; cfg['notes'] = [{**n, 'beat': n['beat'] / 2, 'len': n['len'] / 2} for n in cfg['notes']]; cfg['sections'] = [{**s, 'bar': s['bar'] / 2} for s in cfg['sections']]
 CH = [([62, 65, 69, 74], 38), ([62, 67, 70, 74], 43), ([61, 64, 69, 73], 33), ([62, 65, 69, 74], 38)]
 CH2 = [([62, 65, 70, 74], 34), ([60, 65, 69, 72], 41), ([61, 64, 67, 73], 33), ([62, 65, 69, 74], 38)]
 K, CL, H = kick(), clap(), hat(.02)
-STOPS = [14, 38, 54, 70, 102, 122, 134]                   # stomp hits where the band stops for a moment
-rest = lambda b: any(s <= b < s + 2 for s in STOPS)
+_b = [n['beat'] for n in cfg['notes']]; HITS = sorted({b for b in _b if _b.count(b) == 2})   # every double stomp gets a band hit
+rest = lambda b: b >= 133                                 # the groove never stops before the final two stomps
 def play(b, *a): rest(b) or put(b, *a)
 def guiro(d):                                             # ridged scrape: noise chopped by a rising comb
     t = T(d); n = filt(rng.standard_normal(len(t)), [2600, 9000], 'bandpass'); r = np.maximum(0, np.sin(2 * np.pi * (70 * t + 160 * t ** 2 / max(d, .05)))) ** 2; return n * (.25 + r) * np.minimum(1, t / .004) * np.clip((d - t) / .02, 0, 1)
@@ -21,7 +23,8 @@ def groove(bar, full=True, clapon=True, cow=False):
         play(b + q, 'drum', G1, .34, .3); play(b + q + .5, 'drum', G2, .30, .3); play(b + q + .75, 'drum', G2, .24, .3)
         if cow: play(b + q, 'drum', BE, .22, -.35)
     for x in ((0, 1, 2, 3) if full else (0, 2)): play(b + x, 'drum', K, .9)
-    if clapon: play(b + 1, 'drum', CL, .42); play(b + 3, 'drum', CL, .42)
+    for x in (.5, 1.5, 2.5, 3.5): play(b + x, 'drum', CL, .40 if clapon else .24); play(b + x, 'drum', H, .20, .2)   # boom-clap on the 202 grid
+    for x in (.25, .75, 1.25, 1.75, 2.25, 2.75, 3.25, 3.75): play(b + x, 'drum', H, .08, -.2)
     for x, s, g in ((.5, CH_, .34), (1, CS, .34), (1.5, CO, .42), (1.75, CO, .36), (2.5, CH_, .34), (3, CS, .34), (3.5, CO, .42), (3.75, CO, .38)): play(b + x, 'drum', s, g, -.25)
 def tumbao(bar, g=.66):
     r = chord(bar)[1]; [play(bar * 4 + x, 'bass', bass(r + o, d * SPB), g) for x, d, o in ((0, .9, 0), (1.5, .4, 7), (2, .8, 12), (3, .8, 7))]
@@ -53,10 +56,9 @@ for bar in range(26, 31):                                 # carnival: 3+3+2 acce
     if bar < 30: [play(bar * 4 + i / 2, 'lead', mallet(CH[bar % 4][0][r] + 12, .3), .3, .35 * (-1) ** i) for i, r in enumerate((3, 2, 1, 3, 2, 1, 3, 2))]
 for bar in range(31, 34): groove(bar, True, True, True); tumbao(bar, .7); keys(bar, .34, 12)
 lead(31, [n for n in RIFF if n[0] < 10], .25); lead(31, [n for n in RIFF if n[0] < 10], .1, 12, .5)
-for i, b in enumerate(STOPS):                             # band hit on each stop, timbal pick-up back in
-    c = CH[0][0] if i not in (1, 4) else CH[2][0]; put(b, 'drum', K, 1.05); put(b, 'drum', CL, .65); put(b, 'mus', supersaw([c[0] - 12] + c, (.7 if b < 134 else 1.8) * SPB), .32); put(b, 'bass', bass(38 if i not in (1, 4) else 33, .7 * SPB), .7)
-    if b < 134: fill(b, ((1, 0), (1.25, 1), (1.5, 2), (1.75, 3)))
-put(71, 'drum', K, 1.05); put(71, 'drum', CL, .65); put(71, 'mus', supersaw([50] + CH[0][0], .5 * SPB), .32)
+for b in HITS:
+    c = chord(int(b // 4))[0] if b < 133 else CH[0][0]; put(b, 'drum', K, 1.05); put(b, 'drum', CL, .6); put(b, 'mus', supersaw([c[0] - 12] + c, (.42 if b < 134 else 1.8) * SPB), .30); put(b, 'bass', bass(chord(int(b // 4))[1] if b < 133 else 38, .4 * SPB), .6)
+for s in cfg['sections'][1:]: fill(s['bar'] * 4 - 2, ((1, 0), (1.25, 1), (1.5, 2), (1.75, 3)))
 for x, m in ((135.5, 74), (136, 77), (136.5, 81), (137, 79), (137.5, 82), (138, 86)): put(x, 'lead', chip(m, (.36 if x < 138 else 1.2) * SPB, .5), .2)
 [put(136 + q + o, 'drum', G, .24, .3) for q in range(3) for o, G in ((0, G1), (.5, G2), (.75, G2))]; put(138, 'mus', supersaw([50] + CH[0][0], 1.2 * SPB), .26); put(138, 'drum', K, 1.)
 for s in cfg['sections']:
@@ -68,4 +70,4 @@ def step(m, lane):
 for n in cfg['notes']:
     c = chord(int(n['beat'] // 4))[0]; put(n['beat'], 'step', step((c[0] if n['lane'] < 0 else c[2]) + 12, n['lane']), .64, .42 * n['lane'])
     if n['len']: put(n['beat'], 'fx', chip(c[3], n['len'] * SPB, .12) * .5, .1, .4 * n['lane'])
-kb = [b for b in range(4, 134) if not rest(b)] + STOPS + [71, 138]
+kb = [b for b in range(4, 133)] + [b for b in HITS if b % 1 or b >= 133] + [138]
