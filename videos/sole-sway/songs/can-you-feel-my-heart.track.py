@@ -1,4 +1,4 @@
-# Original arrangement, F minor, electronic rock. Runs inside audio.py. Own chords, melody and synth line; only the drum positions follow the step chart.
+# Original arrangement, F minor, electronic rock. Runs inside audio.py. Own chords, melody and synth line; the lead plays on the steps; drums stay in the background.
 CR4 = [(41, [53, 60, 65, 68, 72]), (37, [53, 56, 61, 65, 68]), (46, [53, 58, 61, 65, 70]), (39, [51, 58, 63, 67, 70])]                      # riff: Fm  Db  Bbm  Eb
 CV4 = [(41, [53, 60, 65, 68, 72]), (44, [51, 56, 60, 63, 68]), (37, [49, 56, 61, 65, 68]), (36, [48, 55, 60, 64, 67])]                      # verse: Fm  Ab  Db  C
 riff = lambda b: 8 <= b < 16 or 24 <= b < 32
@@ -21,18 +21,18 @@ ST = [sorted({round(n['beat'] - 4 * b, 4) for n in cfg['notes'] if 4 * b <= n['b
 q = lambda s: s / 4                                                                                  # sixteenth slot -> beats
 LINE = {0: 72, 3: 75, 4: 77, 6: 72, 8: 80, 10: 79, 11: 77, 12: 75, 14: 70}; SH = [0, -4, 1, -2]        # own synth line, moved with the chords
 def drums(b, kicks, snares, ghosts=()):
-    for s in kicks: put(b * 4 + q(s), 'drum', K, 1.0); kb.append(b * 4 + q(s))
-    for s in snares: put(b * 4 + q(s), 'drum', SN, .74)
-    for s in ghosts: put(b * 4 + q(s), 'drum', SG, .34)
+    for s in kicks: put(b * 4 + q(s), 'drum', K, .72); kb.append(b * 4 + q(s))
+    for s in snares: put(b * 4 + q(s), 'drum', SN, .46)
+    for s in ghosts: put(b * 4 + q(s), 'drum', SG, .20)
 put(-1, 'fx', crackle(17), .05)
 for b in range(0, 43):
     r, c = chord(b); B = b * 4; g = riff(b); intro = b < 8; verse = 16 <= b < 24 or 32 <= b < 40; last = b >= 40; fill = b % 4 == 3
     if g: drums(b, (0, 11) if not fill else (0, 6, 11), (8,), (14, 15) if b in (15, 31) else ())
     elif b != 7: drums(b, (0, 3), (6,), (10, 13, 14, 15) if fill else ())
     for s in (range(0, 16, 2) if g or last else range(0, 16, 4) if b != 7 else ()): put(B + q(s), 'drum', OH if s % 8 == 4 else H, .16, .3)
-    for s in (0, 4, 8, 11, 14) if not fill else (0, 2, 4, 6, 8, 10, 12):                                 # synth line: lead in the intro and riffs, quiet echo in the verses
-        if intro or g: put(B + q(s), 'lead', chop(LINE.get(s, 74 + s % 3) + SH[b % 4], .30 if s % 4 == 0 else .2, s), .50 if intro else .40, -.25 if s % 8 else .2)
-        elif verse and s in (0, 11): put(B + q(s), 'lead', chop(LINE[s] + SH[b % 4] - 12, .3, s), .12, .5)
+    for x in ST[b] if intro or g else ():                                                                # synth line on the steps: long notes ring, short ones are stabs
+        z = int(round(x * 4)); L = max((n['len'] for n in cfg['notes'] if abs(n['beat'] - B - x) < .01), default=0) * SPB
+        for o, v, p in ((0, .60, -.15), (12, .26, .3)): put(B + x, 'lead', chop(LINE.get(z, 74) + SH[b % 4] + o, max(.24, L + .1), z), v, p)
     if g or last:
         for s in range(0, 16, 2):
             for pan in (-.8, .8): put(B + q(s), 'mus', heavy(r, .22 if s not in (0, 8) else .40, mute=s not in (0, 8)), .30, pan)

@@ -44,4 +44,7 @@ Every new song is measured before it is charted:
 6. Slide the finished steps from -0.3 s to +0.3 s against the recording: the best fit must be at 0 in every section.
 7. Place steps only on real hits, then check each step, and the finished video, against the recording.
 
+8. Steps follow the main instrument of each part, not the drums: the lead line (guitar or synth) where nobody sings, the voice where someone does. Track the lead's pitch and volume to find where its notes start.
+9. Few, clear tiles: about 1.5 steps per second on average. Turn long notes into holds instead of adding steps.
+
 Excerpts are for measuring only: they are never committed or put in a video.
