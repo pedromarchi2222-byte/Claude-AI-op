@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>Sole Sway</title>
+<style>body{margin:0;background:#000}canvas{image-rendering:pixelated;height:100vh}</style><canvas id="c"></canvas>
+<script type="importmap">{"imports":{"three":"/three/three.module.js"}}</script>
+<script type="module">
+import { Game, W, H } from './game.js';
+const q=new URLSearchParams(location.search);
+const song=(await import(`./songs/${q.get('song')||'side-to-side'}.js`)).default;
+const g=window.game=new Game(song,document.getElementById('c'));
+window.shot=t=>{g.render(t);return g.out.toDataURL('image/png')};
+window.chunk=async(id,f0,f1,fps)=>{let buf=[];const flush=async()=>{if(buf.length){await fetch('/frames/'+id,{method:'POST',body:new Blob(buf)});buf=[];}};
+  for(let f=f0;f<f1;f++){g.render(f/fps);buf.push(g.ctx.getImageData(0,0,W,H).data);if(buf.length>=40)await flush();}await flush();return f1-f0;};
+window.ready=true;
+</script>
