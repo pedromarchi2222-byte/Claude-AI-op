@@ -4,6 +4,7 @@ import { text } from './font.js';
 import { THEMES2, ROUND2, SKY2, makeProps2 } from './stages2.js';
 import { THEMES3, ROUND3, SKY3, makeProps3, tile3, ground3 } from './stages3.js';
 import { THEMES4, ROUND4, SKY4, makeProps4, tile4, ground4 } from './stages4.js';
+import { THEMES5, ROUND5, SKY5, makeProps5, tile5, ground5 } from './stages5.js';
 
 THREE.ColorManagement.enabled = false;
 export const W = 216, H = 384;             // low-res frame, upscaled x5 to 1080x1920
@@ -26,9 +27,9 @@ export const THEMES = {
   disco:  { sky: 4, fog: '#ff2f9a', L: '#ff2f6e', R: '#19e3ff', rail: ['#ffee1a', '#19e3ff'], floor: ['#2c0a78', '#5a14c0'], ground: ['#ff2fb0', '#7a1aff'], sway: 1.25 },
   candy:  { sky: 5, fog: '#ff5ac8', L: '#ff6a2a', R: '#22ff9a', rail: ['#ffffff', '#ff2f9e'], floor: ['#5a12a8', '#8a1ad0'], ground: ['#12c8ff', '#ff4fc0'], sway: 1.45 },
   city:   { sky: 6, fog: '#4a22e0', L: '#ff4fe0', R: '#38ffc4', rail: ['#38ffc4', '#ff4fe0'], floor: ['#140a5a', '#281490'], ground: ['#1c0f78', '#3018a8'], sway: .6 },
-  ...THEMES2, ...THEMES3, ...THEMES4,
+  ...THEMES2, ...THEMES3, ...THEMES4, ...THEMES5,
 };
-const ROUND = new Set(['pump', 'city', ...ROUND2, ...ROUND3, ...ROUND4]);
+const ROUND = new Set(['pump', 'city', ...ROUND2, ...ROUND3, ...ROUND4, ...ROUND5]);
 
 // ---------------------------------------------------------------- chart
 // tempo map: song.beats holds the measured time of every beat (for songs that speed up and slow down)
@@ -132,7 +133,7 @@ function tileTex(theme, lane) {
     if (theme === 'disco') { for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { const r = rnd(i * 9 + j * 31 + lane); x.fillStyle = r > .75 ? '#ffffff' : r > .45 ? l : r > .2 ? c : d; x.fillRect(i * 8, j * 8, 7, 7); } }
     if (theme === 'candy') { for (let i = -64; i < 64; i += 16) { x.fillStyle = (i / 16) % 2 ? '#ffffff' : l; for (let y = 0; y < 64; y++) x.fillRect(i + y, y, 8, 1); } }
     if (theme === 'city') { x.fillStyle = d; for (let a = 0; a < 16; a += 2) { x.beginPath(); x.moveTo(32, 32); x.arc(32, 32, 32, a * TAU / 16, (a + 1) * TAU / 16); x.fill(); } }
-    tile3(x, theme, { c, d, l, lane, rnd, TAU }); tile4(x, theme, { c, d, l, lane, rnd, TAU });
+    tile3(x, theme, { c, d, l, lane, rnd, TAU }); tile4(x, theme, { c, d, l, lane, rnd, TAU }); tile5(x, theme, { c, d, l, lane, rnd, TAU });
     if (theme === 'kitty') { x.fillStyle = l; for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) { x.beginPath(); x.arc(i * 16 + (j % 2) * 8, j * 16, 4.5, 0, TAU); x.fill(); } }
     if (theme === 'silver') { for (let y = 0; y < 64; y++) { x.fillStyle = mix(c, '#ffffff', .5 + .5 * Math.sin(y / 64 * TAU * 2.2)); x.fillRect(0, y, 64, 1); } }
     if (theme === 'mic') { for (let q = 30; q > 3; q -= 3) { x.fillStyle = q % 2 ? c : d; x.beginPath(); x.arc(32, 32, q, 0, TAU); x.fill(); } }
@@ -160,7 +161,7 @@ function groundTex(theme) {
   const T = THEMES[theme], [a, b] = T.ground;
   return tex(x => {
     x.fillStyle = a; x.fillRect(0, 0, 64, 64); x.fillStyle = b;
-    if (ground3(x, theme, { a, b, rnd }) || ground4(x, theme, { a, b, rnd })) return;
+    if (ground3(x, theme, { a, b, rnd }) || ground4(x, theme, { a, b, rnd }) || ground5(x, theme, { a, b, rnd })) return;
     if (theme === 'beach') { for (let y = 0; y < 64; y++) for (let i = 0; i < 64; i++) if ((y + Math.round(3 * Math.sin(i / 64 * TAU * 2))) % 16 < 3) { x.fillStyle = '#d8ffff'; x.fillRect(i, y, 1, 1); } else if ((y + Math.round(3 * Math.sin(i / 64 * TAU * 2 + 1))) % 16 < 8) { x.fillStyle = b; x.fillRect(i, y, 1, 1); } }
     else if (theme === 'disco') { const p = ['#ff2fb0', '#7a1aff', '#19c8ff', '#ffdf1a', '#ff5a2a', '#2aff9a']; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { x.fillStyle = p[Math.floor(rnd(i * 7 + j * 13) * 6)]; x.fillRect(i * 16, j * 16, 15, 15); } }
     else if (theme === 'candy') { for (let y = 0; y < 64; y++) for (let i = 0; i < 64; i++) if ((i + y) % 32 < 16) x.fillRect(i, y, 1, 1); }
@@ -260,7 +261,7 @@ const PROPS = {
     return { obj: group(m, cap), anim: t => { const k = h * (.82 + .24 * Math.abs(Math.sin(t * Math.PI / 2 + i * 1.7)) + .1 * pulse(t)); m.scale.y = k; cap.position.y = k - 1.1; } };
   },
 };
-let K2 = null; const props = k => PROPS[k] || (K2 ||= (T => ({ ...makeProps2(T), ...makeProps3(T), ...makeProps4(T) }))({ THREE, Kit, mesh, group, once, mat, tex, white, pulse, stomp, rnd, sneakerGeo, heartGeo, starGeo, disco: PROPS.disco, TAU }))[k];
+let K2 = null; const props = k => PROPS[k] || (K2 ||= (T => ({ ...makeProps2(T), ...makeProps3(T), ...makeProps4(T), ...makeProps5(T) }))({ THREE, Kit, mesh, group, once, mat, tex, white, pulse, stomp, rnd, sneakerGeo, heartGeo, starGeo, disco: PROPS.disco, TAU }))[k];
 const pulse = b => Math.pow(1 - (((b % 2) + 2) % 2) / 2, 3);                     // half-time pulse (1.3 Hz)
 const stomp = (b, p) => { const k = (((b / p) % 1) + 1) % 1; return 4 * k * (1 - k); }; // hop arc
 
@@ -271,8 +272,8 @@ vec3 hue(float h){ return clamp(abs(mod(h*6.+vec3(0.,4.,2.),6.)-3.)-1.,0.,1.); }
 vec3 vivid(float h){ vec3 c=hue(h); return mix(vec3(dot(c,vec3(.33))),c,1.)*.92+.08*c.gbr; }
 vec3 band(float v,vec3 a,vec3 b,vec3 c,vec3 d){ v=fract(v)*4.; return v<1.?a:v<2.?b:v<3.?c:d; }
 float h21(vec2 p){ return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5); }
-${SKY2}${SKY3}${SKY4}vec3 sky(float m,vec2 uv){
-  vec2 p=(uv-vec2(.5+uSx*.10,.63))*vec2(uR.x/uR.y,1.); float r=length(p),a=atan(p.y,p.x)/TAU; vec3 c; if(m>20.5) return sky4(m,uv,p,r,a); if(m>13.5) return sky3(m,uv,p,r,a); if(m>6.5) return sky2(m,uv,p,r,a);
+${SKY2}${SKY3}${SKY4}${SKY5}vec3 sky(float m,vec2 uv){
+  vec2 p=(uv-vec2(.5+uSx*.10,.63))*vec2(uR.x/uR.y,1.); float r=length(p),a=atan(p.y,p.x)/TAU; vec3 c; if(m>27.5) return sky5(m,uv,p,r,a); if(m>20.5) return sky4(m,uv,p,r,a); if(m>13.5) return sky3(m,uv,p,r,a); if(m>6.5) return sky2(m,uv,p,r,a);
   if(m<.5){ c=band(log(r+.03)*1.1-uB*.125+a*2.,vec3(.20,.0,.52),vec3(1.,.10,.66),vec3(.48,.06,1.),vec3(.0,.86,1.)); c=mix(c,vec3(.48,.06,.77),smoothstep(.12,.0,r)); }
   else if(m<1.5){ float y=uv.y; c=mix(vec3(1.,.42,.30),mix(vec3(1.,.16,.55),vec3(.40,.05,.85),smoothstep(.78,1.02,y)),smoothstep(.6,.80,y)); c=floor(c*7.+.5)/7.;
     float s=fract(a*7.+uB*.02); if(s<.5) c=mix(c,vec3(1.,.62,.15),.38*smoothstep(.75,.2,r));
@@ -313,8 +314,8 @@ export class Game {
       this.brightM = sh('uniform sampler2D t; uniform vec2 d; varying vec2 v; void main(){ vec3 c=vec3(0.); for(int i=0;i<4;i++){ vec2 o=vec2(float(i-(i/2)*2)-.5,float(i/2)-.5)*2.; c+=texture2D(t,v+o*d).rgb; } c*=.25; float m=max(c.r,max(c.g,c.b)),n=min(c.r,min(c.g,c.b)); gl_FragColor=vec4(c*smoothstep(.72,1.05,m*.75+n*.35),1.); }', { t: { value: this.rt.texture }, d: { value: new THREE.Vector2(1 / RW, 1 / RH) } });
       this.blurM = sh('uniform sampler2D t; uniform vec2 d; varying vec2 v; void main(){ vec3 c=texture2D(t,v).rgb*.2; for(int i=1;i<6;i++){ float f=float(i),w=.2*exp(-f*f*.09); c+=(texture2D(t,v+d*f*1.4).rgb+texture2D(t,v-d*f*1.4).rgb)*w*.72; } gl_FragColor=vec4(c,1.); }', { t: { value: null }, d: { value: new THREE.Vector2() } });
       this.brightS = mk(this.brightM); this.blurS = mk(this.blurM);
-      this.post = sh(`uniform sampler2D t,b,h; uniform float uFlash,uP,uDark,uRain,uB; varying vec2 v; float h1(vec2 p){ return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5); } void main(){ vec3 c=texture2D(t,v).rgb; float g=dot(c,vec3(.3,.59,.11)); c=mix(vec3(g),c,1.14); vec3 bl=texture2D(b,v).rgb; c=1.-(1.-clamp(c,0.,1.))*(1.-bl*(.34+.10*uP)); vec2 q=(v-.5)*vec2(.9,1.); c*=1.-.22*smoothstep(.34,.74,length(q)); if(uDark>.5){ c*=1.-.50*smoothstep(.26,.70,length(q)); c=mix(c*vec3(.94,.95,1.04),c*vec3(1.05,1.,.94),smoothstep(.1,.7,dot(c,vec3(.3,.59,.11))));
- for(int i=0;i<2;i++){ float f=float(i); vec2 w=vec2(v.x*(46.+26.*f)+v.y*(7.+3.*f),v.y*(5.+2.*f)+uB*(5.5+2.*f)),g=floor(w); float k=h1(vec2(g.x,floor(w.y+h1(vec2(g.x,f))*9.)+f*31.)); w=vec2(fract(w.x)-.5,fract(w.y+h1(vec2(g.x,f))*9.)); if(k>.72&&abs(w.x)<.045+.02*f&&w.y<.42) c+=uRain*(.17-.05*f)*vec3(.70,.82,1.)*smoothstep(0.,.2,w.y); } } c=mix(c,vec3(1.),uFlash); vec4 u=texture2D(h,v); c=c*(1.-u.a)+u.rgb; gl_FragColor=vec4(clamp(c,0.,1.),1.); }`, { t: { value: this.rt.texture }, b: { value: this.b1.texture }, h: { value: this.hudT }, uFlash: { value: 0 }, uP: { value: 0 }, uDark: { value: 0 }, uRain: { value: 0 }, uB: { value: 0 } });
+      this.post = sh(`uniform sampler2D t,b,h; uniform float uFlash,uP,uDark,uRain,uB,uHush; varying vec2 v; float h1(vec2 p){ return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5); } void main(){ vec3 c=texture2D(t,v).rgb; float g=dot(c,vec3(.3,.59,.11)); c=mix(vec3(g),c,1.14); vec3 bl=texture2D(b,v).rgb; c=1.-(1.-clamp(c,0.,1.))*(1.-bl*(.34+.10*uP)); vec2 q=(v-.5)*vec2(.9,1.); c*=1.-.22*smoothstep(.34,.74,length(q)); if(uDark>.5){ c*=1.-.50*smoothstep(.26,.70,length(q)); c=mix(c*vec3(.94,.95,1.04),c*vec3(1.05,1.,.94),smoothstep(.1,.7,dot(c,vec3(.3,.59,.11))));
+ for(int i=0;i<2;i++){ float f=float(i); vec2 w=vec2(v.x*(46.+26.*f)+v.y*(7.+3.*f),v.y*(5.+2.*f)+uB*(5.5+2.*f)),g=floor(w); float k=h1(vec2(g.x,floor(w.y+h1(vec2(g.x,f))*9.)+f*31.)); w=vec2(fract(w.x)-.5,fract(w.y+h1(vec2(g.x,f))*9.)); if(k>.72&&abs(w.x)<.045+.02*f&&w.y<.42) c+=uRain*(.17-.05*f)*vec3(.70,.82,1.)*smoothstep(0.,.2,w.y); } c*=1.-.66*uHush*smoothstep(-.12,.42,length(q)+.15); } c=mix(c,vec3(1.),uFlash); vec4 u=texture2D(h,v); c=c*(1.-u.a)+u.rgb; gl_FragColor=vec4(clamp(c,0.,1.),1.); }`, { t: { value: this.rt.texture }, b: { value: this.b1.texture }, h: { value: this.hudT }, uFlash: { value: 0 }, uP: { value: 0 }, uDark: { value: 0 }, uRain: { value: 0 }, uB: { value: 0 }, uHush: { value: 0 } });
     }
     this.skyS = mk(this.sky); this.postS = mk(this.post); this.scene = new THREE.Scene();
     this.buildWorld(); this.buildActors(); this.scoreTable(); if (hd) this.hdExtras();
@@ -370,7 +371,7 @@ export class Game {
     this.rings = []; const rg = white(new THREE.RingGeometry(.86, 1, HD ? 48 : 20).rotateX(-Math.PI / 2)); for (let i = 0; i < 6; i++) { const m = mat({ add: true, lit: 0 }), c = mesh(rg, m); c.visible = false; s.add(c); this.rings.push({ c, m }); }
     // mascot: a gym-ready boombox leading the way, mirrored so its feet match the player's lanes
     const B = this.boom = new THREE.Group(), body = this.boomBody = new THREE.Group(), k = new Kit();
-    const rk = this.song.mascot === 'rocker'; if (!rk) k.box(3.5, 2.1, 1, 0, 0, 0, '#ffd21a').box(3.6, .16, 1.06, 0, -.98, 0, '#ff7a1a').box(3.62, .34, 1.12, 0, .86, 0, '#ff2f9e').box(3.64, .1, 1.14, 0, .86, 0, '#ffffff')
+    const rk = this.song.mascot === 'rocker', rv = this.song.mascot === 'raven', by = (a, b, c) => rk ? a : rv ? b : c; if (!rk && !rv) k.box(3.5, 2.1, 1, 0, 0, 0, '#ffd21a').box(3.6, .16, 1.06, 0, -.98, 0, '#ff7a1a').box(3.62, .34, 1.12, 0, .86, 0, '#ff2f9e').box(3.64, .1, 1.14, 0, .86, 0, '#ffffff')
       .box(.16, .6, .2, -1.2, 1.35, 0, '#ffffff').box(.16, .6, .2, 1.2, 1.35, 0, '#ffffff').box(2.56, .18, .22, 0, 1.68, 0, '#ffffff').box(.06, 1.3, .06, 1.62, 1.7, -.2, '#e0e0ff', [0, 0, -.35]).ball(.16, 0, 1.86, 2.3, -.2, '#ff2f9e')
       .box(1.5, .62, .1, 0, -.5, .52, '#2a0a66').box(.2, .2, .14, -.6, -.34, .55, '#ffffff').box(.24, .2, .14, -.38, -.52, .55, '#38ffc4').box(.56, .2, .14, 0, -.64, .55, '#ffee1a').box(.24, .2, .14, .38, -.52, .55, '#ff4fe0').box(.2, .2, .14, .6, -.34, .55, '#ffffff');
     if (rk) {
@@ -379,6 +380,15 @@ export class Game {
       const H = ['#3a2418', '#4c301e', '#2c1a12']; k.box(3.9, .5, 1.3, 0, 1.25, -.05, H[0]).box(3.2, .36, 1.2, 0, 1.6, -.1, H[1]).box(2.0, .24, 1.0, 0, 1.86, -.1, H[0]); // long hair with a centre parting
       for (const x of [-1, 1]) { for (let i = 0; i < 6; i++) k.box(.34, 2.5 + .5 * rnd(i + 3), .3, x * (1.92 + .05 * (i % 2)), -.05 - .2 * rnd(i), .5 - i * .24, H[i % 3], [0, 0, x * (.05 + .03 * i)]); for (let i = 0; i < 4; i++) k.box(.36, .62 - i * .1, .22, x * (.35 + i * .4), 1.12 - i * .05, .58, H[(i + 1) % 3], [0, 0, x * .5]); }
       for (let i = 0; i < 13; i++) { const q = Math.PI * (i / 12), X = -1.3 * Math.cos(q); k.ball(.08, 0, X, -.95 - .5 * Math.sin(q), .62, '#c8a868', [1, 1, 1], { grad: 0 }); } k.add(new THREE.ConeGeometry(.2, .7, 5), '#e8dcc8', Kit.m(0, -1.75, .62, Math.PI, 0, 0, 1, 1, .4));
+    }
+    if (rv) {
+      k.box(3.5, 2.1, 1, 0, 0, 0, '#2a2046').box(3.6, .12, 1.06, 0, -.98, 0, '#c4bcec').box(3.62, .1, 1.08, 0, .98, 0, '#c4bcec').box(1.5, .62, .08, 0, -.66, .5, '#140c26', [0, 0, 0], { grad: 0 });
+      for (let i = 0; i < 4; i++) for (const s of [-1, 1]) k.box(.42, .06, .06, 0, -.45 - i * .15, .57, '#ff2a54', [0, 0, s * .38], { grad: 0 }); for (const x of [-1, 1]) for (let i = 0; i < 4; i++) k.ball(.05, 0, x * .24, -.42 - i * .15, .58, '#e8e0ff', [1, 1, 1], { grad: 0 });
+      k.box(.44, .13, .12, 0, -.24, .54, '#c8143a', [0, 0, 0], { grad: 0 }); for (const x of [-1, 1]) for (let i = 0; i < 3; i++) k.box(.07, .26, .05, x * (.62 + i * .34 + .1), .88 + .05 * i, .62, '#0c0818', [0, 0, -x * (.1 + i * .28)], { grad: 0 });
+      const H = ['#15101f', '#1e1730', '#0e0a16'], b5 = '#3a8cff'; k.box(3.95, .5, 1.35, 0, 1.25, -.05, H[0]).box(3.3, .34, 1.2, 0, 1.6, -.1, H[1]).box(2.1, .2, 1.0, 0, 1.84, -.1, H[0]);
+      for (const x of [-1, 1]) { for (let i = 0; i < 6; i++) k.box(.36, 3.3 + .4 * rnd(i + 7), .3, x * (1.94 + .05 * (i % 2)), -.42 - .15 * rnd(i), .52 - i * .24, i === 1 ? b5 : H[i % 3], [0, 0, x * (.03 + .015 * i)]); for (let i = 0; i < 4; i++) k.box(.38, .52 - i * .07, .2, x * (.28 + i * .42), 1.2 - i * .03, .6, H[(i + 1) % 3], [0, 0, x * .42]); }
+      for (const x of [-1, 1]) { const w = new THREE.Shape(); [[0, 0], [.7, 1.1], [1.9, 1.5], [1.75, .75], [2.0, .15], [1.35, .3], [1.15, -.4], [.7, -.05], [.3, -.55]].forEach(([X, Y], i) => i ? w.lineTo(x * X, Y) : w.moveTo(0, 0)); k.add(new THREE.ExtrudeGeometry(w, { depth: .1, bevelEnabled: false }), '#4a2a6e', Kit.m(x * 1.7, .55, -.75, 0, x * .2, 0), { grad: .3 }).box(1.4, .1, .14, x * 2.3, 1.5, -.7, '#8a5cc0', [0, 0, x * .85]); }
+      k.box(1.9, .16, .2, 0, -1.12, .5, '#0c0818'); for (const x of [-.09, .09]) k.ball(.14, 1, x, -1.3, .62, '#ff1c46', [1, 1, .7], { grad: 0 }); k.add(new THREE.ConeGeometry(.21, .3, 4), '#ff1c46', Kit.m(0, -1.5, .62, Math.PI, 0, 0, 1, 1, .5), { grad: 0 });
     }
     if (this.song.mascot === 'cat') { // cat-ear headband, whiskers and a striped tail
       for (const x of [-1, 1]) { k.add(new THREE.ConeGeometry(.62, 1.15, 4), '#ffd21a', Kit.m(x * 1.32, 1.55, .05, 0, Math.PI / 4, x * -.12)).add(new THREE.ConeGeometry(.38, .75, 4), '#ff6ab4', Kit.m(x * 1.32, 1.48, .32, 0, Math.PI / 4, x * -.12)); for (const y of [-.12, .1]) k.box(.75, .05, .05, x * 1.15, -.55 + y, .62, '#ffffff', [0, 0, x * y * 1.6], { grad: 0 }); }
@@ -390,12 +400,12 @@ export class Game {
       const st = new THREE.Shape(); for (let q = 0; q < 10; q++) { const r = q % 2 ? .17 : .38, a = q * TAU / 10 + Math.PI / 2; q ? st.lineTo(r * Math.cos(a), r * Math.sin(a)) : st.moveTo(r * Math.cos(a), r * Math.sin(a)); } k.add(new THREE.ExtrudeGeometry(st, { depth: .14, bevelEnabled: false }), '#ffd21a', Kit.m(0, -1.3, .66), { grad: 0 });
     }
     body.add(mesh(k.geo())); this.eyes = [];
-    const eye = new Kit().cyl(.72, .72, .14, 12, 0, 0, 0, '#ffffff', [Math.PI / 2, 0, 0]).cyl(.55, .55, .18, 12, 0, 0, .02, rk ? '#d87a1a' : '#7a1aff', [Math.PI / 2, 0, 0]).cyl(.3, .3, .22, 8, 0, 0, .04, rk ? '#120808' : '#1a0040', [Math.PI / 2, 0, 0]).box(.16, .16, .05, -.12, .14, .17, '#ffffff').geo();
+    const eye = new Kit().cyl(.72, .72, .14, 12, 0, 0, 0, '#ffffff', [Math.PI / 2, 0, 0]).cyl(.55, .55, .18, 12, 0, 0, .02, by('#d87a1a', '#2a9cff', '#7a1aff'), [Math.PI / 2, 0, 0]).cyl(.3, .3, .22, 8, 0, 0, .04, by('#120808', '#060818', '#1a0040'), [Math.PI / 2, 0, 0]).box(.16, .16, .05, -.12, .14, .17, '#ffffff').geo();
     for (const x of [-1, 1]) { const e = mesh(eye); e.position.set(x * .98, .12, .55); body.add(e); this.eyes.push(e); }
-    this.arms = [-1, 1].map(x => { const a = mesh(new Kit().cyl(.16, .16, 1.3, 6, x * .6, 0, 0, rk ? '#2a2026' : '#ff7a1a', [0, 0, Math.PI / 2]).cyl(.22, .22, .24, 6, x * 1.02, 0, 0, '#ffffff', [0, 0, Math.PI / 2]).ball(.32, 0, x * 1.38, 0, 0, '#ffffff').geo()); a.position.set(x * 1.7, .05, 0); body.add(a); return a; });
-    this.legs = [-1, 1].map(x => { const leg = mesh(new Kit().cyl(.17, .17, 1.2, 6, 0, -.55, 0, rk ? '#2c3a58' : '#ff7a1a').geo()), sh = mesh(sneakerGeo(...shoe(x), -x)); sh.rotation.y = Math.PI; sh.position.set(0, -1.75, .25); sh.scale.setScalar(.78); const g = group(leg, sh); g.position.set(x * .85, -1, 0); B.add(g); return g; });
+    this.arms = [-1, 1].map(x => { const a = mesh(new Kit().cyl(.16, .16, 1.3, 6, x * .6, 0, 0, by('#2a2026', '#241a3e', '#ff7a1a'), [0, 0, Math.PI / 2]).cyl(.22, .22, .24, 6, x * 1.02, 0, 0, '#ffffff', [0, 0, Math.PI / 2]).ball(.32, 0, x * 1.38, 0, 0, '#ffffff').geo()); a.position.set(x * 1.7, .05, 0); body.add(a); return a; });
+    this.legs = [-1, 1].map(x => { const leg = mesh(new Kit().cyl(.17, .17, 1.2, 6, 0, -.55, 0, by('#2c3a58', '#241a3e', '#ff7a1a')).geo()), sh = mesh(sneakerGeo(...shoe(x), -x)); sh.rotation.y = Math.PI; sh.position.set(0, -1.75, .25); sh.scale.setScalar(.78); const g = group(leg, sh); g.position.set(x * .85, -1, 0); B.add(g); return g; });
     B.add(body); s.add(B);
-    this.disc = mesh(new Kit().cyl(2.6, 2.0, .4, 10, 0, 0, 0, '#ffffff', [0, 0, 0], { facet: rk ? ['#4a4048', '#5c5058', '#3a3038', '#6a5c60'] : ['#ff2f9e', '#19e3ff', '#ffee1a', '#7a1aff', '#ffffff'] }).geo()); s.add(this.disc);
+    this.disc = mesh(new Kit().cyl(2.6, 2.0, .4, 10, 0, 0, 0, '#ffffff', [0, 0, 0], { facet: rk ? ['#4a4048', '#5c5058', '#3a3038', '#6a5c60'] : rv ? ['#2a2050', '#3a2c6a', '#1e1640', '#4a3a80'] : ['#ff2f9e', '#19e3ff', '#ffee1a', '#7a1aff', '#ffffff'] }).geo()); s.add(this.disc);
   }
 
   hdExtras() {
@@ -423,7 +433,7 @@ export class Game {
     G.uSway.value = sw; G.uFog.value.copy(C(T.fog)).lerp(C(NT.fog), blend);
     // sky
     const u = this.sky.uniforms; u.uB.value = beat; u.uA.value = T.sky; u.uM.value = NT.sky; u.uMix.value = blend; u.uSx.value = sw; u.uP.value = p;
-    if (S.dark && this.hd) { const q = this.post.uniforms; q.uDark.value = 1; q.uB.value = beat; q.uRain.value = lerp(T.rain || 0, NT.rain || 0, blend); }
+    if (S.dark && this.hd) { const q = this.post.uniforms; q.uDark.value = 1; q.uB.value = beat; q.uRain.value = lerp(T.rain || 0, NT.rain || 0, blend); q.uHush.value = (S.stops || []).reduce((m, z) => Math.max(m, clamp((beat - z.beat) / .4) * clamp((z.beat + z.len - beat) / .12)), 0); }
     // camera: rolls side to side on the half-time beat, tiny punch on the pulse
     const roll = Math.sin(beat * Math.PI / 2) * .022 * (0.5 + swayAmt); this.cam.position.set(Math.sin(beat * Math.PI / 4) * .12 * swayAmt, 5.35 - .05 * p, 6.1 - .12 * p); this.cam.up.set(Math.sin(roll), Math.cos(roll), 0); this.cam.lookAt(0, .55, -5.0);
     // world scroll
@@ -473,7 +483,7 @@ export class Game {
     const hop = Math.abs(Math.cos(beat * Math.PI / 2)) * .35 + win * Math.abs(Math.sin(beat * Math.PI / 2)) * .5; B.position.set(s2 * (.5 + swayAmt * .9), 4.55 + hop - wy, z + wz); B.scale.setScalar(.98 * big * (1 - .4 * ease(win))); B.rotation.z = -s2 * .13; this.disc.position.set(s2 * (.5 + swayAmt * .9), 1.75, z); this.disc.rotation.y = beat * .6; this.disc.scale.setScalar(big);
     this.boomBody.rotation.z = -s2 * .1; const pp = pulse(beat); this.boomBody.scale.set(1 + .05 * pp, 1 - .06 * pp, 1); this.eyes.forEach(e => e.scale.set(1 + .2 * pp, 1 + .2 * pp, 1));
     this.arms.forEach((a, i) => { a.rotation.z = (i ? 1 : -1) * (.35 + .75 * Math.sin(beat * Math.PI / 2 + (i ? 0 : Math.PI)) + win * .8); });
-    if (S0.mascot === 'rocker') { const op = S0.wide.reduce((m, [a, b]) => Math.max(m, clamp((beat - a) / 2) * clamp((b - beat) / 2)), 0); this.arms.forEach((a, i) => { a.rotation.z = (i ? 1 : -1) * lerp(-.55 + .22 * s2 * (i ? 1 : -1), .42 + .10 * pp, Math.max(op, ease(win))); }); }
+    if (S0.wide) { const op = S0.wide.reduce((m, [a, b]) => Math.max(m, clamp((beat - a) / 2) * clamp((b - beat) / 2)), 0); this.arms.forEach((a, i) => { a.rotation.z = (i ? 1 : -1) * lerp(-.55 + .22 * s2 * (i ? 1 : -1), .42 + .10 * pp, Math.max(op, ease(win))); }); }
     this.legs.forEach((g, i) => { const { y } = this.footY(i ? 1 : -1, beat); g.position.y = -1 + (y - .3) * .75; g.rotation.x = -(y - .3) * .5; });
   }
 
@@ -502,7 +512,7 @@ export class Game {
       if (cb >= CB && cb < CB + 4.8) { const n = Math.floor(cb) - CB, f = cb - Math.floor(cb), w = ['3', '2', '1', 'GO!', 'GO!'][n]; if (w) text(x, w, 108, 172, 5, { top: '#ffffff', bottom: U.count[0], outline: dark, shadow: U.count[1], bold: true, zoom: 1 + .5 * (1 - ease(f / .35)) * (n < 4 ? 1 : 0) }); }
     }
     // results
-    for (const z of S.stops || []) { const d = beat - z.beat; if (d >= 0 && d < z.len) text(x, z.text, 108, 150, 3, { top: '#ffffff', bottom: '#22e0ff', outline: dark, shadow: '#0a8aff', bold: true, zoom: 1 + .5 * (1 - ease(d / .8)) }); }
+    for (const z of S.stops || []) { const d = beat - z.beat; if (d >= 0 && d < z.len) text(x, z.text, 108, 150, 3, { top: '#ffffff', bottom: U.sway[0], outline: dark, shadow: U.sway[1], bold: true, zoom: 1 + .5 * (1 - ease(d / .8)) }); }
     if (beat > end + 1) { const k = ease((beat - end - 1) / CS), Y = lerp(-90, 77, k), n = this.states.length; text(x, 'STAGE CLEAR!', 104, Y - 24, 2, { top: '#ffffff', bottom: U.count[0], outline: dark, shadow: U.sole[1] }); text(x, 'S', 60, Y + 14, 6, { top: '#ffffff', bottom: '#ffd21a', outline: dark, shadow: '#ff7a1a', bold: true }); text(x, 'FULL COMBO', 134, Y + 2, 1, { top: '#ffffff', bottom: U.full[0], outline: dark, bold: true }); text(x, n + '/' + n, 134, Y + 16, 2, { top: '#ffffff', bottom: U.full[1], outline: dark }); text(x, String(st.score), 134, Y + 32, 1, { top: '#ffee5a', outline: dark, bold: true });
       if (beat > end + 3.2 * CS) text(x, 'AGAIN?', 106, 124 + 2 * Math.sin(cb * Math.PI), 2, { top: '#ffffff', bottom: U.sway[0], outline: dark, shadow: U.sway[1], bold: true }); }
   }

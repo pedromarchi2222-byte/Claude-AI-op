@@ -22,13 +22,14 @@ ffmpeg -i hd.mkv -i track.wav -c:v copy -af volume=-2.2dB -c:a aac -b:a 256k out
 
 New song: copy a file in `songs/` plus its `.track.py` (original arrangement), set `bpm`, `offset` (seconds until the first beat), `duration`,
 `sections` (themes: club, beach, pump, tunnel, disco, candy, city, kitty, silver, mic, sugar, keys, mega, encore,
-barrio, velvet, split, drums, sound, carnival, sunrise, and the dark set road, thunder, chapel, cliff, ember, wings, light) and write the chart.
+barrio, velvet, split, drums, sound, carnival, sunrise, the dark set road, thunder, chapel, cliff, ember, wings, light, and the gothic set piano, frost, gates, rain, clock, beat, eye, roses) and write the chart. Stage names must be unique across all packs: a repeated name silently replaces the older stage.
 Double-time songs (e.g. 202 BPM): `countStep: 2` keeps the count-in and stage banners readable.
 `stops` shows a sign while the band drops out. Chart from the recording, not from the tempo alone: measure the first beat (`offset`)
 and where inside each beat the drums really hit, then place steps only there. `groove` holds those positions when the drums swing
 (four slots per two beats, in beats) instead of falling on an even grid.
 Songs without a fixed tempo: `beats` lists the measured time of every beat and replaces `bpm`/`offset` for all timing (`one-last-breath`).
-`dark: true` turns on the dark grading, rain and `ui` colours.
+`dark: true` turns on the dark grading, rain and `ui` colours. With it, `stops` also black out the screen until the band returns.
+A remaster that runs at another speed gets its own small file that reuses the chart (`bring-me-to-life-2023`).
 
 Every new song is measured before it is charted:
 
