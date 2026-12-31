@@ -30,13 +30,16 @@ and where inside each beat the drums really hit, then place steps only there. `g
 Songs without a fixed tempo: `beats` lists the measured time of every beat and replaces `bpm`/`offset` for all timing (`one-last-breath`).
 `dark: true` turns on the dark grading, rain and `ui` colours. With it, `stops` also black out the screen until the band returns.
 A remaster that runs at another speed gets its own small file that reuses the chart (`bring-me-to-life-2023`).
-The same goes for another master of the same length and speed that starts later (`bring-me-to-life-357`, 0.18 s later). Two masters can show the same title, cover and length in Instagram, so ask for a screen recording with sound if the version is in doubt.
+A bar in `chart` has 8 slots (eighth notes) or 16 (sixteenth notes). Use 16 when the drums hit between the eighths (`bring-me-to-life`).
 
 Every new song is measured before it is charted:
 
 1. Get the official 30 s excerpts (Apple, Deezer) of each release and line them up; note how far apart the releases start.
 2. Find where the excerpts sit in the song (timed lyrics, bar structure) and measure tempo, first beat and swing from the drum hits.
 3. For parts without an excerpt use whole-track beat data (AcousticBrainz), checked against the measured part.
+4. Being on the beat clock is not enough: map which sixteenths of each bar carry the kick, snare and main riff, and put the steps there.
+5. Several masters can share title, cover and length in Instagram. A screen recording with sound of the song playing there from 0:00 settles which one it is, and covers the whole song.
+6. Slide the finished steps from -0.3 s to +0.3 s against the recording: the best fit must be at 0 in every section.
 4. Place steps only on real hits, then check each step, and the finished video, against the recording.
 
 Excerpts are for measuring only: they are never committed or put in a video.

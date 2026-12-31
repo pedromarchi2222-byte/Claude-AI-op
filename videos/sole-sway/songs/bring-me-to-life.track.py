@@ -22,7 +22,7 @@ def heartbeat():
 K, SN, H, CR, HB = kick(), snare(), hat(.03), crash(), heartbeat()
 PAT = [0, 2, 4, 3, 2, 4, 3, 2]                                                                       # own piano figure, one note per half beat
 PN = {m: piano(m) for c in CH + CC for m in c[1]}; PH = {m: piano(m + 12, 2.6) for c in CH + CC for m in c[1]}
-kb = []
+kb = []; ST = [sorted({n['beat'] - 4 * b for n in cfg['notes'] if 4 * b <= n['beat'] < 4 * b + 4}) for b in range(34)]
 for bar in range(0, 33):
     r, c = chord(bar); b = bar * 4; quiet = bar < 13 or bar == 29; riff = 13 <= bar < 21; big = 21 <= bar < 33 and bar != 29
     n = 8 if bar != 20 else 4
@@ -34,12 +34,12 @@ for bar in range(0, 33):
     if 9 <= bar < 13: [put(b + x, 'drum', H, .09, .25) for x in np.arange(0, 4, .5)]; put(b, 'bass', bass(r, 3.6 * SPB), .45)
     if riff or big:
         L = 2 if bar == 20 else 1 if bar == 32 else 4
-        for x in ((.5, 1, 2, 2.5, 3) if riff and bar % 2 else (0, .5, 2, 2.5, 3, 3.5) if riff else (0, .75, 1.5, 2, 2.75, 3.5)):
+        for x in ST[bar]:                                                                            # guitar and kick play with the steps
             if x >= L: continue
             for pan in (-.78, .78): put(b + x, 'mus', heavy(r, (.42 if riff else .62) * SPB, mute=riff and x % 1 != 0), .30 if riff else .33, pan)
-        for x in ((0, 2.5) if riff else (0, 1.5, 2) if bar % 2 else (0, .75, 2, 2.5)):
-            if x < L: put(b + x, 'drum', K, 1.0); kb.append(b + x)
-        for x in (1, 3):
+        for x in ST[bar]:
+            if x < L and x not in ((2,) if riff else (1, 3)): put(b + x, 'drum', K, 1.0); kb.append(b + x)
+        for x in ((2,) if riff else (1, 3)):
             if x < L: put(b + x, 'drum', SN, .62)
         for x in np.arange(0, L, .5): put(b + x, 'drum', H, .2, .25)
         put(b, 'bass', bass(r, .9 * L * SPB), .7)

@@ -1,11 +1,10 @@
 // Timing data only (beat clock, section lengths, step chart). No audio, melody or lyrics of the song are stored here.
-// Beat clock measured from official excerpts of the album version (3:55.9): exactly 95 BPM, chorus at 0:52.28.
-//  - 0:38 to 1:29 measured from the drums and guitars in four excerpts (hits within a few ms of the clock)
-//  - 0:00 to 0:38: whole-track beat data from AcousticBrainz follows the same clock
-// The 2023 remaster runs 0.125 % slower and starts 53 ms later: see bring-me-to-life-2023.js.
+// Beat clock measured on the version Instagram plays (3:57.29), from 0:00 to 1:23: exactly 95 BPM, chorus at 0:52.3.
+// Steps sit on the hits of the recording: piano accents, then kick, snare and guitar. Many of those fall between the eighth notes,
+// so the chart uses 16 slots per bar. (The 3:55.9 release starts 0.028 s earlier; the 2023 remaster runs slower: bring-me-to-life-2023.js.)
 export default {
   id: 'bring-me-to-life',
-  bpm: 95, offset: -0.769,    // bar 0 begins before the file does, so that bar lines match the song
+  bpm: 95, offset: -0.745,    // bar 0 begins before the file does, so that bar lines match the song
   duration: 83.5,
   hd: true, dark: true,
   unitsPerBeat: 6.2,
@@ -25,23 +24,32 @@ export default {
   ],
   stops: [{ beat: 82, len: 2, text: 'HUSH...' }],   // the band drops out from 0:51.0 until the chorus hits at 0:52.3
   endBeat: 129,
-  chart: [
-    // MOONLIT PIANO - quiet piano
-    '........', '........', 'L...R...', 'L...R.L.', 'R.L.R.L.',
+  chart: [   // 16 slots per bar
+    // MOONLIT PIANO - on the piano accents
+    '................', '................',
+    'L...R...L...R...', 'L...R.....L...R.',
+    'L...R...l=======',
     // FROZEN LAKE
-    'R.L.R...', 'L.R.LRL.', 'R.L.R.L.', 'r===L.R.',
+    'R...L.....R...L.', 'R...L...R...L...',
+    'R...L.....R...L.', 'R...L...R...L.R.',
     // IRON GATES
-    'L.R.L.R.', 'L.RLR.L.', 'R.L.R.L.', 'R.L.R.B.',
-    // NIGHT RAIN - guitars
-    'L.RL.RL.', 'R.LR.LR.', 'L.R.LRLR', 'LR..LRLR',
-    // CLOCK TOWER - guitar riff, then the full stop
-    '.LR.LRL.', 'RL..RLRL', '.RL.RLR.', 'LRLR....',
-    // HEARTBEAT - chorus
-    'B.LRLRL.', 'R.L.RLR.', 'L.RLRLR.', 'L.RL.RL.',
+    'L...R.....L...R.', 'L...R...L...R...',
+    'L...R.....L...R.', 'L...R...L.R.L.R.',
+    // NIGHT RAIN - on the kick, snare and guitar hits (two-bar groove)
+    '.L..R...L.R.L..R', '..L..R..L..R..L.',
+    '.R..L...R.L.R..L', '..R..L..R..L..R.',
+    // CLOCK TOWER - same groove, then the full stop
+    '.L..R...L.R.L..R', '..L..R..L..R..L.',
+    '.R..L...R.L.R..L', '..R.L.R.........',
+    // HEARTBEAT - chorus: kick, snare, kick, kick, snare
+    'B...L..R..L.R...', 'L...R..L..R.L...',
+    'R...L..R..L.R...', 'L..RL..R..L.R...',
     // WIDE AWAKE
-    'B.L.RLRL', '.RL..RLR', 'L.RLRLR.', 'L.R.LRLR',
-    // DARK ROSES - one quiet bar, then the band returns
-    'l===..R.', 'B.LR.LRL', 'R.L.RLR.', '..B.....',
-    '........',
+    'B...L..R..L.R...', 'L...R..L..R.L...',
+    'R...L..R..L.R...', 'L..RL..R..L.R...',
+    // DARK ROSES - quiet bar, then the band returns
+    'L..R..L..R..L...', 'B...R..L..R.L...',
+    '.R..L..R..L.R...', '....B...........',
+    '................',
   ],
 };

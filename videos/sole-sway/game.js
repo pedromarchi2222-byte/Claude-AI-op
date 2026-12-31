@@ -41,8 +41,8 @@ export function beatAt(song, t) {
 export function buildNotes(song) {
   const notes = [];
   song.chart.forEach((bar, bi) => [...bar].forEach((ch, i) => {
-    const beat = song.groove ? bi * 4 + (i >> 2) * 2 + song.groove[i % 4] : bi * 4 + i / 2; let len = 0;   // groove: swung slot positions
-    if (ch === 'l' || ch === 'r') { let k = i + 1; while (bar[k] === '=') k++; len = (k - i) / 2 - .5; }
+    const beat = song.groove ? bi * 4 + (i >> 2) * 2 + song.groove[i % 4] : bi * 4 + i * 4 / bar.length; let len = 0;   // groove: swung slot positions
+    if (ch === 'l' || ch === 'r') { let k = i + 1; while (bar[k] === '=') k++; len = (k - i) * 4 / bar.length - .5; }
     if ('LlB'.includes(ch)) notes.push({ beat, lane: -1, len, both: ch === 'B' });
     if ('RrB'.includes(ch)) notes.push({ beat, lane: 1, len, both: ch === 'B' });
   }));
