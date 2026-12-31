@@ -30,7 +30,7 @@ and where inside each beat the drums really hit, then place steps only there. `g
 Songs without a fixed tempo: `beats` lists the measured time of every beat and replaces `bpm`/`offset` for all timing (`one-last-breath`).
 `dark: true` turns on the dark grading, rain and `ui` colours. With it, `stops` also black out the screen until the band returns.
 A remaster that runs at another speed gets its own small file that reuses the chart (`bring-me-to-life-2023`).
-The same goes for another master of the same length and speed that starts later (`bring-me-to-life-357`, 0.22 s later). Two masters can show the same title, cover and length in Instagram, so ask for a screen recording with sound if the version is in doubt.
+The same goes for another master of the same length and speed that starts later (`bring-me-to-life-357`, 0.18 s later). Two masters can show the same title, cover and length in Instagram, so ask for a screen recording with sound if the version is in doubt.
 
 Every new song is measured before it is charted:
 
