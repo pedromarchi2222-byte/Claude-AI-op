@@ -30,6 +30,7 @@ and where inside each beat the drums really hit, then place steps only there. `g
 Songs without a fixed tempo: `beats` lists the measured time of every beat and replaces `bpm`/`offset` for all timing (`one-last-breath`).
 `dark: true` turns on the dark grading, rain and `ui` colours. With it, `stops` also black out the screen until the band returns.
 A remaster that runs at another speed gets its own small file that reuses the chart (`bring-me-to-life-2023`).
+`sung` lists steps in seconds, with the length of held notes, for parts that follow the voice instead of the drums. Measure them from the separated voice (vowel start of each syllable): singers are often a little off the grid.
 A bar in `chart` has 8 slots (eighth notes) or 16 (sixteenth notes). Use 16 when the drums hit between the eighths (`bring-me-to-life`).
 
 Every new song is measured before it is charted:
