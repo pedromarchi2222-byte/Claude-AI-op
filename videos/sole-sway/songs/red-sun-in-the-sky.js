@@ -1,7 +1,7 @@
 // Timing data only (beat clock, section lengths, steps). No audio, melody or words of the song are stored here.
-// Measured on the clip the player supplied: exactly 138.675 BPM, no drift, first kick at 0:01.896 (beat 4 here; the clip opens with silence).
+// Measured on the clip the player supplied: exactly 138.675 BPM, no drift, first kick at 0:01.896 (beat 4 here). The clip's silent first 1.78 s are cut, so the video opens on the first beat.
 // Kicks within 4 ms of the grid everywhere. Bars 1-4 and 17-20 follow the lead melody, the rest the voice.
-const BPM = 138.675, P = 60 / BPM, OFF = 1.8955 - 4 * P;
+const BPM = 138.675, P = 60 / BPM, CUT = 1.78, OFF = 1.8955 - CUT - 4 * P;
 // [beat, held beats?, 'both' | 'tap' (the free foot while the other holds)]
 const V = [];
 const bar = (k, ...list) => { for (const [b, len = 0, how] of list) V.push([(k + 1) * 4 + b, len, how]); };
@@ -20,11 +20,11 @@ for (const [b, len, how] of V) { if (how === 'both') { put(b, -1, 0); put(b, 1, 
 export default {
   id: 'red-sun-in-the-sky',
   bpm: BPM, offset: OFF,
-  duration: 49.87,
+  duration: 48.087,
   hd: true,
   hard: { on: [[4, 112.9]], amp: .45, glitch: 0 },
   unitsPerBeat: 5.0,
-  countBeat: 4,
+  countBeat: 4, countIn: false,
   mascot: 'lion', wide: [[20, 28], [52, 68], [84, 92], [104, 114]],
   shoeStyle: 'silk', shoes: [['#e01a2c', '#ffd04a'], ['#00a896', '#ffd04a']],
   ui: { sole: ['#ffd84a', '#d01a1a'], sway: ['#ff5a3a', '#8a0a1a'], foot: ['#ffd84a', '#5affd8'], count: ['#ffe86a', '#d01a1a'], full: ['#ffe86a', '#ff7a5a'] },
