@@ -9,6 +9,7 @@ import { THEMES4, ROUND4, SKY4, makeProps4, tile4, ground4 } from './stages4.js'
 import { THEMES5, ROUND5, SKY5, makeProps5, tile5, ground5 } from './stages5.js';
 import { THEMES6, ROUND6, SKY6, makeProps6, tile6, ground6 } from './stages6.js';
 import { THEMES7, ROUND7, SKY7, makeProps7, tile7, ground7 } from './stages7.js';
+import { THEMES10, ROUND10, SKY10, makeProps10, tile10, ground10, silkShoe, lionHead } from './stages10.js';
 import { THEMES9, ROUND9, SKY9, makeProps9, tile9, ground9 } from './stages9.js';
 import { THEMES8, ROUND8, SKY8, makeProps8, tile8, ground8 } from './stages8.js';
 
@@ -33,9 +34,9 @@ export const THEMES = {
   disco:  { sky: 4, fog: '#ff2f9a', L: '#ff2f6e', R: '#19e3ff', rail: ['#ffee1a', '#19e3ff'], floor: ['#2c0a78', '#5a14c0'], ground: ['#ff2fb0', '#7a1aff'], sway: 1.25 },
   candy:  { sky: 5, fog: '#ff5ac8', L: '#ff6a2a', R: '#22ff9a', rail: ['#ffffff', '#ff2f9e'], floor: ['#5a12a8', '#8a1ad0'], ground: ['#12c8ff', '#ff4fc0'], sway: 1.45 },
   city:   { sky: 6, fog: '#4a22e0', L: '#ff4fe0', R: '#38ffc4', rail: ['#38ffc4', '#ff4fe0'], floor: ['#140a5a', '#281490'], ground: ['#1c0f78', '#3018a8'], sway: .6 },
-  ...THEMES2, ...THEMES3, ...THEMES4, ...THEMES5, ...THEMES6, ...THEMES7, ...THEMES8, ...THEMES9,
+  ...THEMES2, ...THEMES3, ...THEMES4, ...THEMES5, ...THEMES6, ...THEMES7, ...THEMES8, ...THEMES9, ...THEMES10,
 };
-const ROUND = new Set(['pump', 'city', ...ROUND2, ...ROUND3, ...ROUND4, ...ROUND5, ...ROUND6, ...ROUND7, ...ROUND8, ...ROUND9]);
+const ROUND = new Set(['pump', 'city', ...ROUND2, ...ROUND3, ...ROUND4, ...ROUND5, ...ROUND6, ...ROUND7, ...ROUND8, ...ROUND9, ...ROUND10]);
 
 // ---------------------------------------------------------------- chart
 export function buildNotes(song) {
@@ -134,7 +135,7 @@ function tileTex(theme, lane) {
     if (theme === 'disco') { for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { const r = rnd(i * 9 + j * 31 + lane); x.fillStyle = r > .75 ? '#ffffff' : r > .45 ? l : r > .2 ? c : d; x.fillRect(i * 8, j * 8, 7, 7); } }
     if (theme === 'candy') { for (let i = -64; i < 64; i += 16) { x.fillStyle = (i / 16) % 2 ? '#ffffff' : l; for (let y = 0; y < 64; y++) x.fillRect(i + y, y, 8, 1); } }
     if (theme === 'city') { x.fillStyle = d; for (let a = 0; a < 16; a += 2) { x.beginPath(); x.moveTo(32, 32); x.arc(32, 32, 32, a * TAU / 16, (a + 1) * TAU / 16); x.fill(); } }
-    tile3(x, theme, { c, d, l, lane, rnd, TAU }); tile4(x, theme, { c, d, l, lane, rnd, TAU }); tile5(x, theme, { c, d, l, lane, rnd, TAU }); tile6(x, theme, { c, d, l, lane, rnd, TAU }); tile7(x, theme, { c, d, l, lane, rnd, TAU }); tile8(x, theme, { c, d, l, lane, rnd, TAU }); tile9(x, theme, { c, d, l, lane, rnd, TAU });
+    tile3(x, theme, { c, d, l, lane, rnd, TAU }); tile4(x, theme, { c, d, l, lane, rnd, TAU }); tile5(x, theme, { c, d, l, lane, rnd, TAU }); tile6(x, theme, { c, d, l, lane, rnd, TAU }); tile7(x, theme, { c, d, l, lane, rnd, TAU }); tile8(x, theme, { c, d, l, lane, rnd, TAU }); tile9(x, theme, { c, d, l, lane, rnd, TAU }); tile10(x, theme, { c, d, l, lane, rnd, TAU });
     if (theme === 'kitty') { x.fillStyle = l; for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) { x.beginPath(); x.arc(i * 16 + (j % 2) * 8, j * 16, 4.5, 0, TAU); x.fill(); } }
     if (theme === 'silver') { for (let y = 0; y < 64; y++) { x.fillStyle = mix(c, '#ffffff', .5 + .5 * Math.sin(y / 64 * TAU * 2.2)); x.fillRect(0, y, 64, 1); } }
     if (theme === 'mic') { for (let q = 30; q > 3; q -= 3) { x.fillStyle = q % 2 ? c : d; x.beginPath(); x.arc(32, 32, q, 0, TAU); x.fill(); } }
@@ -162,7 +163,7 @@ function groundTex(theme) {
   const T = THEMES[theme], [a, b] = T.ground;
   return tex(x => {
     x.fillStyle = a; x.fillRect(0, 0, 64, 64); x.fillStyle = b;
-    if (ground3(x, theme, { a, b, rnd }) || ground4(x, theme, { a, b, rnd }) || ground5(x, theme, { a, b, rnd }) || ground6(x, theme, { a, b, rnd }) || ground7(x, theme, { a, b, rnd }) || ground8(x, theme, { a, b, rnd }) || ground9(x, theme, { a, b, rnd })) return;
+    if (ground3(x, theme, { a, b, rnd }) || ground4(x, theme, { a, b, rnd }) || ground5(x, theme, { a, b, rnd }) || ground6(x, theme, { a, b, rnd }) || ground7(x, theme, { a, b, rnd }) || ground8(x, theme, { a, b, rnd }) || ground9(x, theme, { a, b, rnd }) || ground10(x, theme, { a, b, rnd })) return;
     if (theme === 'beach') { for (let y = 0; y < 64; y++) for (let i = 0; i < 64; i++) if ((y + Math.round(3 * Math.sin(i / 64 * TAU * 2))) % 16 < 3) { x.fillStyle = '#d8ffff'; x.fillRect(i, y, 1, 1); } else if ((y + Math.round(3 * Math.sin(i / 64 * TAU * 2 + 1))) % 16 < 8) { x.fillStyle = b; x.fillRect(i, y, 1, 1); } }
     else if (theme === 'disco') { const p = ['#ff2fb0', '#7a1aff', '#19c8ff', '#ffdf1a', '#ff5a2a', '#2aff9a']; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { x.fillStyle = p[Math.floor(rnd(i * 7 + j * 13) * 6)]; x.fillRect(i * 16, j * 16, 15, 15); } }
     else if (theme === 'candy') { for (let y = 0; y < 64; y++) for (let i = 0; i < 64; i++) if ((i + y) % 32 < 16) x.fillRect(i, y, 1, 1); }
@@ -262,7 +263,7 @@ const PROPS = {
     return { obj: group(m, cap), anim: t => { const k = h * (.82 + .24 * Math.abs(Math.sin(t * Math.PI / 2 + i * 1.7)) + .1 * pulse(t)); m.scale.y = k; cap.position.y = k - 1.1; } };
   },
 };
-let K2 = null; const props = k => PROPS[k] || (K2 ||= (T => ({ ...makeProps2(T), ...makeProps3(T), ...makeProps4(T), ...makeProps5(T), ...makeProps6(T), ...makeProps7(T), ...makeProps8(T), ...makeProps9(T) }))({ THREE, Kit, mesh, group, once, mat, tex, white, pulse, stomp, rnd, sneakerGeo, heartGeo, starGeo, disco: PROPS.disco, TAU }))[k];
+let K2 = null; const props = k => PROPS[k] || (K2 ||= (T => ({ ...makeProps2(T), ...makeProps3(T), ...makeProps4(T), ...makeProps5(T), ...makeProps6(T), ...makeProps7(T), ...makeProps8(T), ...makeProps9(T), ...makeProps10(T) }))({ THREE, Kit, mesh, group, once, mat, tex, white, pulse, stomp, rnd, sneakerGeo, heartGeo, starGeo, disco: PROPS.disco, TAU }))[k];
 const kick = b => Math.pow(1 - (((b % 1) + 1) % 1), 3);                             // every beat: moves things, never brightens large areas
 const pulse = b => Math.pow(1 - (((b % 2) + 2) % 2) / 2, 3);                     // half-time pulse (1.3 Hz)
 const stomp = (b, p) => { const k = (((b / p) % 1) + 1) % 1; return 4 * k * (1 - k); }; // hop arc
@@ -274,8 +275,8 @@ vec3 hue(float h){ return clamp(abs(mod(h*6.+vec3(0.,4.,2.),6.)-3.)-1.,0.,1.); }
 vec3 vivid(float h){ vec3 c=hue(h); return mix(vec3(dot(c,vec3(.33))),c,1.)*.92+.08*c.gbr; }
 vec3 band(float v,vec3 a,vec3 b,vec3 c,vec3 d){ v=fract(v)*4.; return v<1.?a:v<2.?b:v<3.?c:d; }
 float h21(vec2 p){ return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5); }
-${SKY2}${SKY3}${SKY4}${SKY5}${SKY6}${SKY7}${SKY8}${SKY9}vec3 sky(float m,vec2 uv){
-  vec2 p=(uv-vec2(.5+uSx*.10,.63))*vec2(uR.x/uR.y,1.); float r=length(p),a=atan(p.y,p.x)/TAU; vec3 c; if(m>65.5) return sky9(m,uv,p,r,a); if(m>54.5) return sky8(m,uv,p,r,a); if(m>44.5) return sky7(m,uv,p,r,a); if(m>35.5) return sky6(m,uv,p,r,a); if(m>27.5) return sky5(m,uv,p,r,a); if(m>20.5) return sky4(m,uv,p,r,a); if(m>13.5) return sky3(m,uv,p,r,a); if(m>6.5) return sky2(m,uv,p,r,a);
+${SKY2}${SKY3}${SKY4}${SKY5}${SKY6}${SKY7}${SKY8}${SKY9}${SKY10}vec3 sky(float m,vec2 uv){
+  vec2 p=(uv-vec2(.5+uSx*.10,.63))*vec2(uR.x/uR.y,1.); float r=length(p),a=atan(p.y,p.x)/TAU; vec3 c; if(m>76.5) return sky10(m,uv,p,r,a); if(m>65.5) return sky9(m,uv,p,r,a); if(m>54.5) return sky8(m,uv,p,r,a); if(m>44.5) return sky7(m,uv,p,r,a); if(m>35.5) return sky6(m,uv,p,r,a); if(m>27.5) return sky5(m,uv,p,r,a); if(m>20.5) return sky4(m,uv,p,r,a); if(m>13.5) return sky3(m,uv,p,r,a); if(m>6.5) return sky2(m,uv,p,r,a);
   if(m<.5){ c=band(log(r+.03)*1.1-uB*.125+a*2.,vec3(.20,.0,.52),vec3(1.,.10,.66),vec3(.48,.06,1.),vec3(.0,.86,1.)); c=mix(c,vec3(.48,.06,.77),smoothstep(.12,.0,r)); }
   else if(m<1.5){ float y=uv.y; c=mix(vec3(1.,.42,.30),mix(vec3(1.,.16,.55),vec3(.40,.05,.85),smoothstep(.78,1.02,y)),smoothstep(.6,.80,y)); c=floor(c*7.+.5)/7.;
     float s=fract(a*7.+uB*.02); if(s<.5) c=mix(c,vec3(1.,.62,.15),.38*smoothstep(.75,.2,r));
@@ -364,9 +365,10 @@ export class Game {
   buildActors() {
     const s = this.scene, shoe = l => (this.song.shoes || [['#ff2f9e', '#ffee1a'], ['#12c8ff', '#a8ff1a']])[l < 0 ? 0 : 1]; this.feet = {}; this.recept = {}; this.flashes = {};
     const ringT = tex(x => { x.clearRect(0, 0, 64, 64); x.fillStyle = '#fff'; x.fillRect(0, 0, 64, 6); x.fillRect(0, 58, 64, 6); x.fillRect(0, 0, 6, 64); x.fillRect(58, 0, 6, 64); });
+    const shoeGeo = this.song.shoeStyle === 'silk' ? (c, c2, l) => silkShoe({ THREE, Kit, TAU, mix }, c, c2, l) : sneakerGeo;   // shoe model for the player and the guide character
     const ringG = flat(2.12, 2.12, 1), fade = tex(x => { for (let y = 0; y < 16; y++) { const v = Math.round(255 * Math.pow(y / 15, 1.7)); x.fillStyle = `rgb(${v},${v},${v})`; x.fillRect(0, y * 4, 64, 4); } }, { crisp: true });
     for (const l of [-1, 1]) {
-      const f = mesh(sneakerGeo(...shoe(l), l)); f.scale.setScalar(.92); s.add(f); this.feet[l] = f;
+      const f = mesh(shoeGeo(...shoe(l), l)); f.scale.setScalar(.92); s.add(f); this.feet[l] = f;
       const m = mat({ map: ringT, lit: 0 }); const q = mesh(ringG, m); q.position.set(l * LX, .03, 0); s.add(q); this.recept[l] = { q, m };
       const fm = mat({ map: fade, add: true, lit: 0, alpha: .5 }), fl = mesh(flat(2.1, 9, 3), fm); fl.position.set(l * LX, .04, -4.2); const pm = mat({ map: fade, add: true, lit: 0, alpha: .5, side: THREE.DoubleSide }), pl = mesh(white(new THREE.CylinderGeometry(1.0, .95, 3.0, HD ? 32 : 12, 1, true)), pm); pl.position.set(l * LX, 1.5, 0); s.add(fl, pl); this.flashes[l] = { fl, fm, pl, pm };
     }
@@ -374,7 +376,7 @@ export class Game {
     this.rings = []; const rg = white(new THREE.RingGeometry(.86, 1, HD ? 48 : 20).rotateX(-Math.PI / 2)); for (let i = 0; i < 6; i++) { const m = mat({ add: true, lit: 0 }), c = mesh(rg, m); c.visible = false; s.add(c); this.rings.push({ c, m }); }
     // mascot: a gym-ready boombox leading the way, mirrored so its feet match the player's lanes
     const B = this.boom = new THREE.Group(), body = this.boomBody = new THREE.Group(), k = new Kit();
-    const rk = this.song.mascot === 'rocker', rv = this.song.mascot === 'raven', tv = this.song.mascot === 'telly', dv = this.song.mascot === 'diver', ch = this.song.mascot === 'champ', tp = this.song.mascot === 'tape', by = (a, b, c) => rk ? a : rv ? b : c; if (!rk && !rv && !tv && !dv && !ch && !tp) k.box(3.5, 2.1, 1, 0, 0, 0, '#ffd21a').box(3.6, .16, 1.06, 0, -.98, 0, '#ff7a1a').box(3.62, .34, 1.12, 0, .86, 0, '#ff2f9e').box(3.64, .1, 1.14, 0, .86, 0, '#ffffff')
+    const rk = this.song.mascot === 'rocker', rv = this.song.mascot === 'raven', tv = this.song.mascot === 'telly', dv = this.song.mascot === 'diver', ch = this.song.mascot === 'champ', tp = this.song.mascot === 'tape', li = this.song.mascot === 'lion', by = (a, b, c) => rk ? a : rv ? b : c; if (!rk && !rv && !tv && !dv && !ch && !tp && !li) k.box(3.5, 2.1, 1, 0, 0, 0, '#ffd21a').box(3.6, .16, 1.06, 0, -.98, 0, '#ff7a1a').box(3.62, .34, 1.12, 0, .86, 0, '#ff2f9e').box(3.64, .1, 1.14, 0, .86, 0, '#ffffff')
       .box(.16, .6, .2, -1.2, 1.35, 0, '#ffffff').box(.16, .6, .2, 1.2, 1.35, 0, '#ffffff').box(2.56, .18, .22, 0, 1.68, 0, '#ffffff').box(.06, 1.3, .06, 1.62, 1.7, -.2, '#e0e0ff', [0, 0, -.35]).ball(.16, 0, 1.86, 2.3, -.2, '#ff2f9e')
       .box(1.5, .62, .1, 0, -.5, .52, '#2a0a66').box(.2, .2, .14, -.6, -.34, .55, '#ffffff').box(.24, .2, .14, -.38, -.52, .55, '#38ffc4').box(.56, .2, .14, 0, -.64, .55, '#ffee1a').box(.24, .2, .14, .38, -.52, .55, '#ff4fe0').box(.2, .2, .14, .6, -.34, .55, '#ffffff');
     if (dv) { // brass diving helmet with portholes, a teal fin crest and a shell horn for the lead
@@ -391,6 +393,7 @@ export class Game {
       k.add(starGeo(), '#ffe81a', Kit.m(0, 1.0, .5, 0, 0, 0, .36, .36, .4), { grad: 0 }); for (const x of [-.55, 0, .55]) k.box(.2, .2, .1, x, -.62, .42, '#fff0b0', [0, 0, Math.PI / 4], { grad: 0 });
       const w = new Kit().add(heartGeo(), '#ff1f7a', Kit.m(0, 0, 0, 0, 0, 0, .62, .62, .7), { grad: 0 }); for (const x of [-1, 1]) for (let j = 0; j < 3; j++) w.box(.85 - j * .2, .2, .12, x * (1.15 + .1 * j), .32 - j * .24, -.05, '#ffffff', [0, 0, x * (.5 - j * .22)], { grad: 0 }); this.crush = mesh(w.geo()); body.add(this.crush);
     }
+    if (li) lionHead(k, { THREE, Kit, TAU });   // lion-dance head
     if (tp) { // cassette tape: the two reels are its eyes, a loose ribbon waves behind
       k.box(4.1, 2.6, .8, 0, .1, -.15, '#ff6a3a', [0, 0, 0], { grad: .4 }).box(4.2, .14, .86, 0, 1.38, -.15, '#ffe04a').box(4.2, .14, .86, 0, -1.18, -.15, '#ffe04a').box(3.6, 1.75, .08, 0, .28, .27, '#fff4dc', [0, 0, 0], { grad: 0 });
       ['#ff2f7a', '#ffb01a', '#1ae0d0'].forEach((c, i) => k.box(3.6, .11, .1, 0, -.18 - i * .13, .275, c, [0, 0, 0], { grad: 0 })); k.box(2.9, .1, .1, 0, 1.0, .28, '#2a1038', [0, 0, 0], { grad: 0 });
@@ -433,9 +436,9 @@ export class Game {
     const eye = new Kit().cyl(.72, .72, .14, 12, 0, 0, 0, '#ffffff', [Math.PI / 2, 0, 0]).cyl(.55, .55, .18, 12, 0, 0, .02, by('#d87a1a', '#2a9cff', '#7a1aff'), [Math.PI / 2, 0, 0]).cyl(.3, .3, .22, 8, 0, 0, .04, by('#120808', '#060818', '#1a0040'), [Math.PI / 2, 0, 0]).box(.16, .16, .05, -.12, .14, .17, '#ffffff').geo();
     for (const x of [-1, 1]) { const e = mesh(eye); e.position.set(x * .98, .12, .55); body.add(e); this.eyes.push(e); }
     this.arms = [-1, 1].map(x => { const a = mesh(new Kit().cyl(.16, .16, 1.3, 6, x * .6, 0, 0, by('#2a2026', '#241a3e', '#ff7a1a'), [0, 0, Math.PI / 2]).cyl(.22, .22, .24, 6, x * 1.02, 0, 0, '#ffffff', [0, 0, Math.PI / 2]).ball(.32, 0, x * 1.38, 0, 0, '#ffffff').geo()); a.position.set(x * 1.7, .05, 0); body.add(a); return a; });
-    this.legs = [-1, 1].map(x => { const leg = mesh(new Kit().cyl(.17, .17, 1.2, 6, 0, -.55, 0, by('#2c3a58', '#241a3e', '#ff7a1a')).geo()), sh = mesh(sneakerGeo(...shoe(x), -x)); sh.rotation.y = Math.PI; sh.position.set(0, -1.75, .25); sh.scale.setScalar(.78); const g = group(leg, sh); g.position.set(x * .85, -1, 0); B.add(g); return g; });
+    this.legs = [-1, 1].map(x => { const leg = mesh(new Kit().cyl(.17, .17, 1.2, 6, 0, -.55, 0, by('#2c3a58', '#241a3e', '#ff7a1a')).geo()), sh = mesh(shoeGeo(...shoe(x), -x)); sh.rotation.y = Math.PI; sh.position.set(0, -1.75, .25); sh.scale.setScalar(.78); const g = group(leg, sh); g.position.set(x * .85, -1, 0); B.add(g); return g; });
     B.add(body); s.add(B);
-    this.disc = mesh(new Kit().cyl(2.6, 2.0, .4, 10, 0, 0, 0, '#ffffff', [0, 0, 0], { facet: tp ? ['#ff5a3a', '#2a1038', '#1ae0d0', '#ffe04a', '#ffffff'] : ch ? ['#ff3aa6', '#2a0a26', '#2ae0ff', '#ffc83a', '#ffffff'] : dv ? ['#ffc83a', '#0a6a78', '#00ffd0', '#12384a', '#ffe8a0'] : rk ? ['#4a4048', '#5c5058', '#3a3038', '#6a5c60'] : rv ? ['#2a2050', '#3a2c6a', '#1e1640', '#4a3a80'] : ['#ff2f9e', '#19e3ff', '#ffee1a', '#7a1aff', '#ffffff'] }).geo()); s.add(this.disc);
+    this.disc = mesh(new Kit().cyl(2.6, 2.0, .4, 10, 0, 0, 0, '#ffffff', [0, 0, 0], { facet: li ? ['#e0141e', '#ffd04a', '#1ab89a', '#fff4d8', '#a80c18'] : tp ? ['#ff5a3a', '#2a1038', '#1ae0d0', '#ffe04a', '#ffffff'] : ch ? ['#ff3aa6', '#2a0a26', '#2ae0ff', '#ffc83a', '#ffffff'] : dv ? ['#ffc83a', '#0a6a78', '#00ffd0', '#12384a', '#ffe8a0'] : rk ? ['#4a4048', '#5c5058', '#3a3038', '#6a5c60'] : rv ? ['#2a2050', '#3a2c6a', '#1e1640', '#4a3a80'] : ['#ff2f9e', '#19e3ff', '#ffee1a', '#7a1aff', '#ffffff'] }).geo()); s.add(this.disc);
   }
 
   hdExtras() {
